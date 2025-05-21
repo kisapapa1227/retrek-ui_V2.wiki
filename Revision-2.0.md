@@ -11,7 +11,7 @@ let path="{{assect('images')}}";
                   "TemplateScore")CC(C(=O)NO)c1ccoc1C(C)C(=O)NO
 
 ## 何故が？mysql につながらなくなった件
-前日には問題なく、そのまま翌日に接続したら<br>
+前日には問題なく、そのまま翌日に接続したら、データベースがつながらない。<br>
 SQLSTATE[HY000] [2002] php_network_getaddresses: getaddrinfo for mysql failed: Name or service not known
 select count(*) as aggregate from `users` where `email` = kisa@kisa
 
