@@ -10,7 +10,7 @@ let path="{{assect('images')}}";
                   "IntermediateScore\t"
                   "TemplateScore")CC(C(=O)NO)c1ccoc1C(C)C(=O)NO
 
-## 何故が？mysql につながらなくなった件
+## mysql につながらなくなった件
 前日には問題なく、そのまま翌日に接続したら、データベースがつながらない。<br>
 SQLSTATE[HY000] [2002] php_network_getaddresses: getaddrinfo for mysql failed: Name or service not known
 select count(*) as aggregate from `users` where `email` = kisa@kisa
@@ -25,3 +25,16 @@ sh InstallStep4.sh;sh InstallStep3.sh と再インストールすると、<br>
 
    INFO  Preparing database.
 ```
+そういえば、わちゃになって、git fetch をした時にデータベースが消えたかもしれない。その後、cache　読み込みか？
+
+## register 後に、自動ログインで menu へ進む
+1. auth.php に<br>
+Route::get('/dummyEntry', [RetrekController::class, 'dummyEntry'])->name('dummyEntry');
+を追加
+1. Auth/RegisteredUserController.phpの<br>
+public function store()...の戻り値を<br>
+return redirect('dummyEntry')に変更
+
+
+
+## データベース
