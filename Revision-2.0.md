@@ -11,7 +11,7 @@ let path="{{assect('images')}}";
                   "TemplateScore")CC(C(=O)NO)c1ccoc1C(C)C(=O)NO
 
 ## mysql につながらなくなった件
-前日には問題なく、そのまま翌日に接続したら、データベースがつながらない。<br>
+docker 起動で翌日に接続したら、データベースがつながらない。<br>
 SQLSTATE[HY000] [2002] php_network_getaddresses: getaddrinfo for mysql failed: Name or service not known
 select count(*) as aggregate from `users` where `email` = kisa@kisa
 
@@ -34,7 +34,5 @@ Route::get('/dummyEntry', [RetrekController::class, 'dummyEntry'])->name('dummyE
 1. Auth/RegisteredUserController.phpの<br>
 public function store()...の戻り値を<br>
 return redirect('dummyEntry')に変更
-
-
 
 ## データベース
