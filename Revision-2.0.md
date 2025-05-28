@@ -36,3 +36,8 @@ public function store()...の戻り値を<br>
 return redirect('dummyEntry')に変更
 
 ## データベース
+1. ダウンロード（ローカルへの保存）
+2. アップロード
+3. 削除
+
+削除を行ってから、アップロードをおこなう。削除時に、reports 内の pdf 等を消さないと、pdf の整合性が保てない。
