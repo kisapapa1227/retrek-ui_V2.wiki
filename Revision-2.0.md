@@ -35,9 +35,11 @@ Route::get('/dummyEntry', [RetrekController::class, 'dummyEntry'])->name('dummyE
 public function store()...の戻り値を<br>
 return redirect('dummyEntry')に変更
 
-## データベース
+## データベースの管理 (dbManage)
+1. レコードの削除
 1. ダウンロード（ローカルへの保存）
 2. アップロード
 3. 削除
+4. zip に固めて、pdfとtxtを一括ダウンロード。
 
 削除を行ってから、アップロードをおこなう。削除時に、reports 内の pdf 等を消さないと、pdf の整合性が保てない。
