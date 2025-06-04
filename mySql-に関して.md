@@ -44,3 +44,25 @@ mysql> show databases;
 +--------------------+
 5 rows in set (0.00 sec)
 '''
+ごちゃごちゃやって解決。
+ちゃん行ってるときは、retrek-ui がある。
+```
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| retrek_ui          |
+| sys                |
++--------------------+
+5 rows in set (0.01 sec)
+
+mysql> exit
+Bye
+bash-4.4# exit
+exit
+'''
+一連の作業で、
+rm mysql.sock.lock (/var/lib/docker/volumes/retrek-ui_v2_sail-mysql/_data)が作られるが、コンテナーからでても消えない！
