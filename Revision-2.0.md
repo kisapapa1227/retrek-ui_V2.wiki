@@ -43,3 +43,10 @@ return redirect('dummyEntry')に変更
 4. zip に固めて、pdfとtxtを一括ダウンロード。
 
 削除を行ってから、アップロードをおこなう。削除時に、reports 内の pdf 等を消さないと、pdf の整合性が保てない。
+
+## 小さなバグ：見落とし、想定外
+1. mupltiProc.blade.view でl137
+index('#')==-1 だと、三重結合を含む SMILES が表示されないので、.startsWith('#')==falseに変更
+1. 検索経路が、妥当な時間で見つからなかった場合の対応。
+    1. 通常は、 countUp: multiProc.blade.php で表示をして
+    1. p_count/p_time ; count が変化した時の時間を更新する。count up せずに一定時間経過したら強制終了
