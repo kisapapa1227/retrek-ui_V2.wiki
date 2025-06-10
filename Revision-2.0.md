@@ -50,3 +50,6 @@ index('#')==-1 だと、三重結合を含む SMILES が表示されないので
 1. 検索経路が、妥当な時間で見つからなかった場合の対応。
     1. 通常は、 countUp: multiProc.blade.php で表示をして
     1. p_count/p_time ; count が変化した時の時間を更新する。count up せずに一定時間経過したら強制終了
+1. 非同期処理の exe.py が落ちてしまう。終わらない job を待ち続けて無限ループ。
+    1. askProc で (ps aux | grep sail | grep exe.py)で プロセスが起動していなければ再実行<-- 
+    1. 一定時間を経過しても、p_count が増加しない場合は exe.py を強制終了する。
