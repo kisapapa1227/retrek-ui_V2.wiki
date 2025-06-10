@@ -53,3 +53,4 @@ index('#')==-1 だと、三重結合を含む SMILES が表示されないので
 1. 非同期処理の exe.py が落ちてしまう。終わらない job を待ち続けて無限ループ。
     1. askProc で (ps aux | grep sail | grep exe.py)で プロセスが起動していなければ再実行<-- 
     1. 一定時間を経過しても、p_count が増加しない場合は exe.py を強制終了する。
+    1. multiProc.click()で次の再実行だが、fail=True にするつ、現プロセスの繰り返し。
