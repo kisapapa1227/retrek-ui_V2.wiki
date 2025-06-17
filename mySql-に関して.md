@@ -66,3 +66,67 @@ exit
 '''
 一連の作業で、
 rm mysql.sock.lock (/var/lib/docker/volumes/retrek-ui_v2_sail-mysql/_data)が作られるが、コンテナーからでても消えない！
+
+## 対応
+1. mysql のクライアントを準備して、下記のscriptをcronで回す。
+1. mysql container が落ちていないかの確認
+1. table retrek-ui の内容が更新されていれば、バックアップをする。
+1. 落ちていれば、mysql container を立ち上げる。
+1. table retrek-ui が消えていれば、リストアする。
+
+```
+cat mySqlWatcher.sh
+#!/bin/sh
+#
+#
+
+ip=35.232.56.236
+db=retrek_ui
+sql=/tmp/mysql.sql
+bak=/home/kisa/work/$db.db.bak
+fno=/home/kisa/work/watch.log
+tmp=/tmp/tmp
+
+#
+# restart mysql container, when down
+#
+r=$(docker ps -a | grep mysql | grep Exited)
+if [ "$r" != "" ]; then # server down
+        echo $(date) "mysql down; restart" >> $fno
+        id=$(docker ps -a | grep mysql | awk '{print $1}')
+        docker start $id
+        sleep 60
+fi
+#
+# restore the backupped database, when non-exist
+#
+echo "show databases;" > $sql
+flag=$(mysql --host=$ip --port=3306 --user root --password=password <$sql | grep $db)
+if [ "$flag" = "$db" ]; then # database exists
+        mysqldump --host=$ip --port=3306 --user root --password=password $db > $tmp # dump it
+#
+        l=$(diff $tmp $bak | wc -l)
+        if [ $l -gt 4 ]; then # database is changed
+        i=1
+        while [ -e $bak.$i ]; do
+                i=$(expr $i + 1)
+        done
+        mv $bak $bak.$i;mv $tmp $bak
+        echo $(date) "database modified: renew backup" >> $fno
+        fi
+
+else #        no database
+        echo $(date) "no database: restore from backup" >> $fno
+        echo "create database " $db ";" > $sql
+        mysql --host=$ip --port=3306 --user root --password=password < $sql # make retrek_ui
+        mysql --host=$ip --port=3306 --user root --password=password $db < $bak # restore backup
+fi
+#
+w=$(who | grep -v 133.3.201.69 | grep -v tmux)
+if [ "$w" != "" ]; then
+        echo $w >> $fno
+fi
+        if [  $(cat $fno | wc -l) -gt 100 ]; then
+                mv $fno ${fno}.prev
+        fi
+```
