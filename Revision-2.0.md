@@ -25,7 +25,7 @@ sh InstallStep4.sh;sh InstallStep3.sh と再インストールすると、<br>
 
    INFO  Preparing database.
 ```
-そういえば、わちゃになって、git fetch をした時にデータベースが消えたかもしれない。その後、cache　読み込みか？
+mysql コンテーナーが、shutdown されているのが原因 (Debian linux)。
 
 ## register 後に、自動ログインで menu へ進む
 1. auth.php に<br>
