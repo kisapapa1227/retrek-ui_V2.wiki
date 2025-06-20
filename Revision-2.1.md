@@ -13,6 +13,18 @@ setInterval+ajax by javascript in blade.php で、exe.py の進捗具合のモ�
 タイミングとしては、スクリプトを作る段階で判別する必要あり。
 また、タブを閉じてしまっても、計算は続ける。その場合、次回に接続したときに、経路探索(2)を選択したら、進捗画面に推移する。<-- これで基本的には複数作業が回避できるはず。
 
+## pdf 作成の流れ
+1. 通常の探索では、$uid/report に $substance.txt が作られる。そのファイル内に、指定した数の routes が書き込まれると
+1. exe.py の中から、make_report/routeAnalyzer.py が呼び出され、$uid/report/$substance.pdf が作られる。
+1. 共有データベースだと、$uid/report/$substance.pdf を report/$tableId.pdf に移動する。
+　 1. （これから）個人用データベースだと、$uid/report/$substance.pdf を $uid/report/$tableId.pdf とリネーム。
+1. 探索(1)だと、ボタン駆動で addDb を呼び出し、RetRekController.php 経由で、make_report/addDb.py を呼び出す。
+   1. データベースの置き場所は固定で、RetReKで共有が sList.db で、個人用が sList$yid.db
+   1. （重複するが）routeAnalyzer と同じ作業で、$substance.txt を読みだし、整理した結果をデータベースに登録する。
+   1. (これから）探索(2)でも作業は同じだが、別プロセスでのジョブ投入、データベース管理の導入で、並列管理。
+1. データベース管理画面から作成する場合(pdf/pptx/db)共通で、syncPdf on RetRekController.php より
+   1. make_report/readDb.py で作成する。出力ディレクトリーは -d で変更可能。ファイル名は、$tableId.pdf 
+
 ## 仕様の整理
 1. multiSearch を呼んだ時、データベースを確認して
 
@@ -42,5 +54,5 @@ scriptも含めて、単一ユーザーの複数 login を制限していない�
 1. exe.py からの出力ファイルは public/images/$uid/$sub.txt に作成。pdfをimages/$uid/report/$sub.pdf で作成後
    1. 共有データベース利用時には、public/images/report/$tid.pdf に移動
    1. 個人用データベース利用時には、public/images/$uid/report/$tid.pdf に移動
- 
+1. データベースのレコードの unique number を $uid として参照していたの、これを table id =$tid に変更。
 
