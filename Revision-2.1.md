@@ -56,3 +56,7 @@ scriptも含めて、単一ユーザーの複数 login を制限していない�
    1. 個人用データベース利用時には、public/images/$uid/report/$tid.pdf に移動
 1. データベースのレコードの unique number を $uid として参照していたの、これを table id =$tid に変更。
 
+## 小さく実装
+1. データベースをアップロードするときに、適正なデータベースファイルかを確認する。(インチキファイルがアップロードされると、その先が動かなくなる)。
+   1. RetrekContoroller で判別。read.db -db_list で、データベースでないと、テーブル名が一致せずに、stdoutにsqlite3.DatabaseError: file is not a databaseと表示されるので、これを利用する。
+   1. 戻り値　prm['log']に"fn is not proper"のようなものを加え、blade で @isset($log)@else@endisset の構文が使えるので、適当な form 内に id='loadStat'を加えて、javascript で判断して alert()を表示する。
