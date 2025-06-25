@@ -1,6 +1,6 @@
-# 主な変更：job管理用システム（プロセス、データベース）の導入
+# 主な変更：job管理用システムの導入
 
-## exe.py の進捗に関して
+## exe.py の進捗に関して(現状の不具合）
 
 setInterval+ajax by javascript in blade.php で、exe.py の進捗具合のモニター、及び、不具合(exe.py が落ちた時）の対応をすると
 ブラウザーのタブがフォーカスされていないと、(ajax がさぼるので）上手くいかない --> setInterval のタイミングで処理が行われず、プロセスがハングアップしていると誤認識する。
@@ -12,10 +12,10 @@ setInterval+ajax by javascript in blade.php で、exe.py の進捗具合のモ�
 
 ## 基本的な流れの確認
 単一ユーザーの複数 login を制限していない、かつ、スクリプト名を分けていないので、単一ユーザで流せるのは1系統に限定しないと不具合が起きる。
-タイミングとしては、スクリプトを作る段階で判別する必要あり。
-また、タブを閉じてしまっても、計算は続ける。その場合、次回に接続したときに、経路探索(2)を選択したら、進捗画面に推移する。<-- これで基本的には複数作業が回避できるはず。
+~~タイミングとしては、スクリプトを作る段階で判別する必要あり。~~　作業中のjob がある場合、multiProc へ飛ばして、multiSearchを使えなくする。
+また、タブを閉じてしまっても、計算は続ける。and 計算中でも menu に戻り、データベースは利用できるようにする。
 
-## pdf 作成の流れ
+## pdf 作成の流れ（Rev 2.0 の確認）
 1. 探索（１）では、$uid/report に $substance.txt が作られる。そのファイル内に、指定した数の routes が書き込まれると
 1. exe.py の中から、make_report/routeAnalyzer.py が呼び出され、$uid/report/$substance.pdf が作られる。
 1. 共有データベースだと、$uid/report/$substance.pdf を report/$tableId.pdf に移動する。
@@ -30,12 +30,16 @@ setInterval+ajax by javascript in blade.php で、exe.py の進捗具合のモ�
 ## 仕様の整理
 投げっぱなしで ok 。
 1. Controller でスクリプトを作成して、userId を渡して jobMaster を起動する。
-   1. データベースへ情報の受け渡し方法は？　<-- なんちゃって中間ファイルか、鬼のような引数か？
-   1. 引数で行こう: -init uid blah bl で開始、jobMaster -ask uid で情報を戻す。
-   1. uid_async.sh を読めば、必要な情報は拾えるはず。
+   1. データベースへ情報の受け渡し方法は？　<-- ~~なんちゃって中間ファイルか、~~ 鬼のような引数か？
+   1. 引数で十分: -init uid max_loop で開始、jobMaster -ask uid で情報を戻す。
+   1. uid_async.sh を読めば、必要な情報は拾えるはず。false_smiles、false_config チェックも貰う必要なし。
+      1. Controller で、false_smiles (引数の不正）の場合には、script を作らない。及び、あったら消す。
 1. jobMaster.db のテーブル
-   1. Master(userId,max_job,job,done)
-   1. Slave(userId,#,smiles,available,done)
+   1. Master(userId,max_job,running_job):running_job>max_job で終了。
+   1. Slave(userId,#,smiles,available,done,repeated,start_time,end_time)
+       1. 投入回数を repeated に記録して、たとえば、5回投入して落ちる場合は、なにかおかしい！ので先にキャンセル。
+       1. 開始時間、実行時間などもせっかくだから取っておくか？
+       1. <-- 表示する物があるといいなあ。無駄に結果ファイルに足しておく？
 1. multiSearch/SingleSearch を呼んだ時、検索中なら、進捗画面へ移動する。
    1. Master where userId で 実行中がないか確認する。-> multiProc へ飛ぶ
 1. （ありえないけど）jobMaster が落ちたら再起動する？<-- 誰が？ sail で実行か？
@@ -43,6 +47,13 @@ setInterval+ajax by javascript in blade.php で、exe.py の進捗具合のモ�
 1. multiProc のボタンを
    1. 実行中のMasterを落として、戻る。
    1. 実行のまま menu に戻る。1. 
+
+1. multiProc.blade の進捗表示に関して
+   1. askProc を利用、images/$uid/$substance.txt を読みに行く。
+   1. プロセスの有無、及び、kill するときは、無差別！人のjob も瞬殺。
+   1. <-- ~~別もあるけど、processId を持っている必要がある。~~ exe.py に $uid を付けてるので、これで選別できる。
+   1. singleSearch/multiSearchが並走する場合には？ 判断できないので、singleSearch は投入後に Masetr.db に登録する必要あり。
+
 
 ## cron の仕事
 1.
