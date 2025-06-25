@@ -21,8 +21,8 @@ setInterval+ajax by javascript in blade.php で、exe.py の進捗具合のモ�
 1. 共有データベースだと、$uid/report/$substance.pdf を report/$tableId.pdf に移動する。
    1. （これから）個人用データベースだと、$uid/report/$substance.pdf を $uid/report/$tableId.pdf とリネーム。
 1. 探索(1)だと、ボタン駆動で addDb を呼び出し、RetRekController.php 経由で、make_report/addDb.py を呼び出す。
-   1. データベースの置き場所は固定で、RetReKで共有が sList.db で、個人用が sList$yid.db
-   1. （重複するが）routeAnalyzer と同じ作業で、$substance.txt を読みだし、整理した結果をデータベースに登録する。
+   1. データベースの置き場所は固定で、RetReKで共有が sList.db で、個人用が sList$uid.db
+   1. （重複するが）routeAnalyzer と同じ作業で、$substance.txt を解析、整理した結果をデータベースに登録する。
    1. (これから）探索(2)でも作業は同じだが、別プロセスでのジョブ投入、データベース管理の導入で、並列管理。
 1. データベース管理画面から作成する場合(pdf/pptx/db)共通で、syncPdf on RetRekController.php より
    1. make_report/readDb.py で作成する。出力ディレクトリーは -d で変更可能。ファイル名は、$tableId.pdf 
@@ -32,7 +32,7 @@ setInterval+ajax by javascript in blade.php で、exe.py の進捗具合のモ�
 1. Controller でスクリプトを作成して、userId を渡して jobMaster を起動する。
    1. データベースへ情報の受け渡し方法は？　<-- ~~なんちゃって中間ファイルか、~~ 鬼のような引数か？
    1. 引数で十分: -init uid max_loop で開始、jobMaster -ask uid で情報を戻す。
-   1. uid_async.sh を読めば、必要な情報は拾えるはず。false_smiles、false_config チェックも貰う必要なし。
+   1. uid_async.sh を有効利用。#abort:false_smiles、false_config、#smiles:$smiles の行を入れて受け渡す。
       1. Controller で、false_smiles (引数の不正）の場合には、script を作らない。及び、あったら消す。
 1. jobMaster.db のテーブル
    1. Master(userId,max_job,running_job):running_job>max_job で終了。
@@ -45,7 +45,7 @@ setInterval+ajax by javascript in blade.php で、exe.py の進捗具合のモ�
 1. （ありえないけど）jobMaster が落ちたら再起動する？<-- 誰が？ sail で実行か？
    1. cron で再起動する。*1
 1. multiProc のボタンを
-   1. 実行中のMasterを落として、戻る。
+   1. 実行中の Master を落として、戻る。
    1. 実行のまま menu に戻る。1. 
 
 1. multiProc.blade の進捗表示に関して
@@ -55,16 +55,28 @@ setInterval+ajax by javascript in blade.php で、exe.py の進捗具合のモ�
    1. singleSearch/multiSearchが並走する場合には？ 判断できないので、singleSearch は投入後に Masetr.db に登録する必要あり。
 
 
-## cron の仕事
-1.
+## cron の仕事 *1
 1. ジョブを投入しないかわりに、jobMaster.py を起動する。
 scriptも含めて、単一ユーザーの複数 login を制限していない、かつ、スクリプト名を分けていない。
    1. scripの作成前に、すでに起動済みがある場合
 1. データベースに登録する。-> 複数起動の場合の識別は？
      1. userId : すでに登録がある場合？
 
-
 1. askMakeScript($n,$l):変更なし
 1. multiProc($request)　<-- blade からの繰り返し
     1. 初回:script を作る。
     1. 
+1. askProc: データベースから貰う。
+
+## 作業手順
+1. 何はともあれ、jobMaster.py を動かす。
+1. Controllerの変更
+    1. multiProc で、script の作成
+1. multiProc.php の変更
+    1. 必要な物はすべて、askProc から貰う。持ち物は $uid/$db_type のみ。
+    1. 
+1. jobMaster.py を作る。
+   1. -init で
+
+## jobMaster.py の動作確認
+1. -init -uid yukiyuki -max_loop 10 -db_type=com データベースへ投入、動かす。
