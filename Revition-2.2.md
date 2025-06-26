@@ -79,4 +79,25 @@ scriptも含めて、単一ユーザーの複数 login を制限していない�
    1. -init で
 
 ## jobMaster.py の動作確認
-1. -init -uid yukiyuki -max_loop 10 -db_type=com データベースへ投入、動かす。
+1. -init -uid uid -max_loop 10 -db_type=com データベースへ投入、動かす。
+   1. テーブルを作る。
+      1. master(uid,max_loop,running_job,db_type,exp_time)
+      1. slave(uid,id,smiles,name, found,route,done,start,end,abort)
+         1.
+   1. 両テーブル(master/slave)から、where uid=$uid を delete する。 
+      1. master/slave にレコードを update する
+   1.　ジョブ(script)を非同期で逐次実行する。<-- &つきなので非同期でもすぐに戻って来る！
+      1. done in slave が "ready"　でない場合は何もしない。
+      1. master/slave の running_job/done,start_time を update する。
+      1. 投入で、time.sleep でループ、終了待ち
+         1. プロセスの有無をチェックする。<-- ps aux |grep exp.py | grep $uid
+         1. どこまで進んでいるかを txtを読みに行く。
+         1. route が増加していれば、master/salve (exp_time/found_route)を update
+         1. プロセスが無ければ、slave の done="done"で終了
+      1. found != route の場合の処理
+         1.　abort をカウントアップして、再実行する。<--
+   1.
+
+## 実行状態をチェックする*1
+1. subprocess で、スクリプトを投入
+   1.
