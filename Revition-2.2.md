@@ -76,14 +76,15 @@ scriptも含めて、単一ユーザーの複数 login を制限していない�
     1. 必要な物はすべて、askProc から貰う。持ち物は $uid/$db_type のみ。
     1. 
 1. jobMaster.py を作る。
-   1. -init で
+   1. -start で
 
 ## jobMaster.py の動作確認
-1. -init -uid uid -max_loop 10 -db_type=com データベースへ投入、動かす。
+1. -start -uid uid -max_loop 10 -db_type=com データベースへ投入、動かす。
+
    1. テーブルを作る。
-      1. master(uid,max_loop,running_job,db_type,exp_time)
-      1. slave(uid,id,smiles,name, found,route,done,start,end,abort)
-         1.
+      1. master(user_id,max_loop,running_job,db_type,exp_time,abort)
+      1. slave(user_id,script_id,smiles,substance_name,found_route,max_route,done,start_time,end_time)
+         1.abort: 再投入=ジョブが終了したが、found_route と max_route が一致しなかった場合に再計算
    1. 両テーブル(master/slave)から、where uid=$uid を delete する。 
       1. master/slave にレコードを update する
    1.　ジョブ(script)を非同期で逐次実行する。<-- &つきなので非同期でもすぐに戻って来る！
@@ -95,8 +96,11 @@ scriptも含めて、単一ユーザーの複数 login を制限していない�
          1. route が増加していれば、master/salve (exp_time/found_route)を update
          1. プロセスが無ければ、slave の done="done"で終了
       1. found != route の場合の処理
-         1.　abort をカウントアップして、再実行する。<--
-   1.
+         1.　abort をカウントアップして、再実行する。
+1. -restart -uid uid : jobMaster.py が落ちていた場合に途中から再開する。
+1. jobMaster が落ちた場合の対処
+   1. どこかに、jobMaster.lock を作って、user_id を書いておく、正常、終了したら user_id を消す。
+   1. crone で見張って、jobMaster.lock が存在した場合、user_id を読み出して、restart する。
 
 ## 実行状態をチェックする*1
 1. subprocess で、スクリプトを投入
