@@ -10,10 +10,9 @@ setInterval+ajax by javascript in blade.php で、exe.py の進捗具合のモ�
 1. 進捗テーブル (mysql)
 で管理する。blade は、プロセスと作業結果を見に行くのではなく、データベースを読みに行く。
 
-## 基本的な流れの確認
-単一ユーザーの複数 login を制限していない、かつ、スクリプト名を分けていないので、単一ユーザで流せるのは1系統に限定しないと不具合が起きる。
-~~タイミングとしては、スクリプトを作る段階で判別する必要あり。~~　作業中のjob がある場合、multiProc へ飛ばして、multiSearchを使えなくする。
-また、タブを閉じてしまっても、計算は続ける。and 計算中でも menu に戻り、データベースは利用できるようにする。
+## 基本的な流れ、方針
+現状の枠組みだと、単一ユーザーの複数 login 可能、かつ、中間ファイルに端末情報を入れていないので、単一ユーザで流せる探索は1系統にしないと不具合が起きる。
+~~タイミングとしては、スクリプトを作る段階で判別する必要あり。~~　並列の探索を制限するためには、実行 job がある場合、multiProc へ飛ばし、multiSearchへの経路をなくす。job制御のプロセスを立ち上げ、GUI側を閉じてしまっても、計算は続ける。計算中でも menu に戻り、データベースは利用できるようにする。<-- 利用中のデータベースの削除は制限する。
 
 ## pdf 作成の流れ（Rev 2.0 の確認）
 1. 探索（１）では、$uid/report に $substance.txt が作られる。そのファイル内に、指定した数の routes が書き込まれると
@@ -54,7 +53,6 @@ setInterval+ajax by javascript in blade.php で、exe.py の進捗具合のモ�
    1. <-- ~~別もあるけど、processId を持っている必要がある。~~ exe.py に $uid を付けてるので、これで選別できる。
    1. singleSearch/multiSearchが並走する場合には？ 判断できないので、singleSearch は投入後に Masetr.db に登録する必要あり。
 
-
 ## cron の仕事 *1
 1. ジョブを投入しないかわりに、jobMaster.py を起動する。
 scriptも含めて、単一ユーザーの複数 login を制限していない、かつ、スクリプト名を分けていない。
@@ -78,30 +76,33 @@ scriptも含めて、単一ユーザーの複数 login を制限していない�
 1. jobMaster.py を作る。
    1. -start で
 
-## jobMaster.py の動作確認
+## jobMaster.py の詳細(仕様)
 1. -start -uid uid -max_loop 10 -db_type=com データベースへ投入、動かす。
-
    1. テーブルを作る。
       1. master(user_id,max_loop,running_job,db_type,exp_time,abort)
       1. slave(user_id,script_id,smiles,substance_name,found_route,max_route,done,start_time,end_time)
          1.abort: 再投入=ジョブが終了したが、found_route と max_route が一致しなかった場合に再計算
-   1. 両テーブル(master/slave)から、where uid=$uid を delete する。 
+   1. 両テーブル(master/slave)から、前のレコード where uid=$uid を delete する。 
       1. master/slave にレコードを update する
-   1.　ジョブ(script)を非同期で逐次実行する。<-- &つきなので非同期でもすぐに戻って来る！
+   1.　ジョブ(script)を非同期で逐次実行する。<-- &つきなので、仮に同期でもすぐに戻って来る！
       1. done in slave が "ready"　でない場合は何もしない。
       1. master/slave の running_job/done,start_time を update する。
       1. 投入で、time.sleep でループ、終了待ち
          1. プロセスの有無をチェックする。<-- ps aux |grep exp.py | grep $uid
-         1. どこまで進んでいるかを txtを読みに行く。
-         1. route が増加していれば、master/salve (exp_time/found_route)を update
-         1. プロセスが無ければ、slave の done="done"で終了
-      1. found != route の場合の処理
-         1.　abort をカウントアップして、再実行する。
+         1. どこまで進んでいるかは txtを読みに行く。
+         1. 進捗があれば、master/salve (exp_time/found_route) を update
+         1. プロセスが無ければ、終了処理。slave の done="done"で終了
+            1. found != route の場合、abort をカウントアップして、再実行。
+            1. slave の done="done"で終了。
 1. -restart -uid uid : jobMaster.py が落ちていた場合に途中から再開する。
-1. jobMaster が落ちた場合の対処
-   1. どこかに、jobMaster.lock を作って、user_id を書いておく、正常、終了したら user_id を消す。
+   1. 実行中は ~/jobMaster.lock を作成、user_id を書き込む。終了したら消す。
    1. crone で見張って、jobMaster.lock が存在した場合、user_id を読み出して、restart する。
 
-## 実行状態をチェックする*1
-1. subprocess で、スクリプトを投入
-   1.
+## multiSearch.php の詳細（仕様）
+1. jobMaster.py の起動確認
+   1. なければ、通常通り multiSearch.blade の呼び出し
+   1. あれば、multiProc.bladeへ
+
+## multiProc.php の詳細（仕様）
+1. スクリプトの作成、jobMaster.php の呼び出し
+1. 
