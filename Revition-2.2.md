@@ -70,11 +70,11 @@ scriptも含めて、単一ユーザーの複数 login を制限していない�
 1. 何はともあれ、jobMaster.py を動かす。(済)
 1. Controllerの変更
     1. multiProc で、script の作成、async_jobMaster.sh (jobMaster.py) の実行(済）
-1. multiProc.php の変更
+1. multiProc.blade の変更
     1. 必要な物はすべて、askProc から貰う。持ち物は $uid/$db_type のみ。
     1. kRet は、sail, python, $uid を含むすべて止める。
-1. jobMaster.py を作る。
-   1. -start で
+    1. mRet でジョブを残したまま、menu の戻る。
+    1. デーベースへの追加 ? jobMaster の仕事
 
 ## jobMaster.py の詳細(仕様)
 1. -start -uid uid -max_loop 10 -db_type=com データベースへ投入、動かす。
@@ -94,6 +94,10 @@ scriptも含めて、単一ユーザーの複数 login を制限していない�
          1. プロセスが無ければ、終了処理。slave の done="done"で終了
             1. found != route の場合、abort をカウントアップして、再実行。
             1. slave の done="done"で終了。
+   1. ジョブ終了
+         1. addDb.py を呼んで、sList.db/sList$uid/db に追加する。
+         1. readDb.py を呼んで、pdf を作る。
+
 1. -restart -uid uid : jobMaster.py が落ちていた場合に途中から再開する。
    1. 実行中は ~/jobMaster.lock を作成、user_id を書き込む。終了したら消す。
    1. crone で見張って、jobMaster.lock が存在した場合、user_id を読み出して、restart する。
@@ -102,10 +106,13 @@ scriptも含めて、単一ユーザーの複数 login を制限していない�
    1. 一致しない場合は、ジョブリストを返す。
 
 ## multiSearch.php の詳細（仕様）
-1. jobMaster.py の起動確認
+1. スクリプトの作成、jobMaster.php の呼び出し
+1. ~~jobMaster.py~~ getPid で $uid で exe.py の起動確認
    1. なければ、通常通り multiSearch.blade の呼び出し
    1. あれば、multiProc.bladeへ
 
-## multiProc.php の詳細（仕様）
-1. スクリプトの作成、jobMaster.php の呼び出し
-1. 
+## mutliProc.blade の詳細
+1. 「処理継続で戻る」を追加
+
+## singleSearch.php の詳細（仕様）
+1. multiSearch.php と同様
