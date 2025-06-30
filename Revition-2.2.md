@@ -67,12 +67,12 @@ scriptも含めて、単一ユーザーの複数 login を制限していない�
 1. askProc: データベースから貰う。
 
 ## 作業手順
-1. 何はともあれ、jobMaster.py を動かす。
+1. 何はともあれ、jobMaster.py を動かす。(済)
 1. Controllerの変更
-    1. multiProc で、script の作成
+    1. multiProc で、script の作成、async_jobMaster.sh (jobMaster.py) の実行(済）
 1. multiProc.php の変更
     1. 必要な物はすべて、askProc から貰う。持ち物は $uid/$db_type のみ。
-    1. 
+    1. kRet は、sail, python, $uid を含むすべて止める。
 1. jobMaster.py を作る。
    1. -start で
 
@@ -97,6 +97,9 @@ scriptも含めて、単一ユーザーの複数 login を制限していない�
 1. -restart -uid uid : jobMaster.py が落ちていた場合に途中から再開する。
    1. 実行中は ~/jobMaster.lock を作成、user_id を書き込む。終了したら消す。
    1. crone で見張って、jobMaster.lock が存在した場合、user_id を読み出して、restart する。
+1. -ask -uid uid -pid pid: 進捗情報を取得する。実行中のジョブ番号+"###"に続いて
+   1. 実行中のジョブ番号と指定した pid が一致する場合は、検索済みルート数、、、、経過時間、終了時刻などを返す。
+   1. 一致しない場合は、ジョブリストを返す。
 
 ## multiSearch.php の詳細（仕様）
 1. jobMaster.py の起動確認
