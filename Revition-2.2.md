@@ -29,16 +29,15 @@ setInterval+ajax by javascript in blade.php で、exe.py の進捗具合のモ�
 ## 仕様の整理
 投げっぱなしで ok 。
 1. Controller でスクリプトを作成して、userId を渡して jobMaster を起動する。
-   1. データベースへ情報の受け渡し方法は？　<-- ~~なんちゃって中間ファイルか、~~ 鬼のような引数か？
-   1. 引数で十分: -init uid max_loop で開始、jobMaster -ask uid で情報を戻す。
+   1. データベースへ情報の受け渡し方法は？　<-- $uid_async.sh から読む。
+   1. 引数で -start uid max_loop で開始、jobMaster -ask uid で情報を引き出す。
    1. uid_async.sh を有効利用。#abort:false_smiles、false_config、#smiles:$smiles の行を入れて受け渡す。
-      1. Controller で、false_smiles (引数の不正）の場合には、script を作らない。及び、あったら消す。
+      1. Controller で、false_smiles (引数の不正）の場合には、script に #false:*** の行を入れる。 
 1. jobMaster.db のテーブル
-   1. Master(userId,max_job,running_job):running_job>max_job で終了。
-   1. Slave(userId,#,smiles,available,done,repeated,start_time,end_time)
-       1. 投入回数を repeated に記録して、たとえば、5回投入して落ちる場合は、なにかおかしい！ので先にキャンセル。
-       1. 開始時間、実行時間などもせっかくだから取っておくか？
-       1. <-- 表示する物があるといいなあ。無駄に結果ファイルに足しておく？
+   1. Master(userId,max_job,running_job,exp_time):running_job>max_job で終了。
+   1. Slave(userId,#,smiles,available,done,repeated,start_time,end_time,exp_time)
+       1. 投入回数を repeated に記録して、たとえば、5回投入して落ちる場合は、なにかおかしい！ので、次のジョブに進む。
+       1. 開始時刻、実行時間、終了時刻など、multiProc.php で必要な物はデータベースで保持する。
 1. multiSearch/SingleSearch を呼んだ時、検索中なら、進捗画面へ移動する。
    1. Master where userId で 実行中がないか確認する。-> multiProc へ飛ぶ
 1. （ありえないけど）jobMaster が落ちたら再起動する？<-- 誰が？ sail で実行か？
@@ -46,19 +45,21 @@ setInterval+ajax by javascript in blade.php で、exe.py の進捗具合のモ�
 1. multiProc のボタンを
    1. 実行中の Master を落として、戻る。
    1. 実行のまま menu に戻る。1. 
-
 1. multiProc.blade の進捗表示に関して
    1. askProc を利用、images/$uid/$substance.txt を読みに行く。
    1. プロセスの有無、及び、kill するときは、無差別！人のjob も瞬殺。
    1. <-- ~~別もあるけど、processId を持っている必要がある。~~ exe.py に $uid を付けてるので、これで選別できる。
    1. singleSearch/multiSearchが並走する場合には？ 判断できないので、singleSearch は投入後に Masetr.db に登録する必要あり。
 
-## cron の仕事 *1
-1. ジョブを投入しないかわりに、jobMaster.py を起動する。
-scriptも含めて、単一ユーザーの複数 login を制限していない、かつ、スクリプト名を分けていない。
-   1. scripの作成前に、すでに起動済みがある場合
-1. データベースに登録する。-> 複数起動の場合の識別は？
-     1. userId : すでに登録がある場合？
+## cron の仕事 (jobMaster.py -start が行う)
+1. 作業
+   1. 実行記録 jobMaster.lock を作る。$uid を書き込む。
+   1. crontab に、自分 (jobMaster.py) が落ちた時に、jobMaster.py -restart -uid uid を実行する。
+   1. jobMaster.py -start/restart は、終了時に、jobMaster.lock を消す。crontab も消す。
+      1. 足す場合：(crontab -l ; echo * * * * * command) | crontab -
+      1. 消す場合：(crontab -l | grep -v commdna) | crontab -
+1. cron で、ps aux | grep uid | grep jobMaster.py が無ければ、jobMaster.py -restart -uid uid で再実行。
+   1. jobWatcher.py 
 
 1. askMakeScript($n,$l):変更なし
 1. multiProc($request)　<-- blade からの繰り返し
