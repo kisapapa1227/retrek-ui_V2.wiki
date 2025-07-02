@@ -53,6 +53,8 @@ setInterval+ajax by javascript in blade.php で、exe.py の進捗具合のモ�
 
 ## cron の仕事 (jobMaster.py -start が行う)
 1. 作業
+   1. Dockerfile に apt install -y cron を加える。Dockerfile では、複数のフロントプロセスは実行できない。。らしいので
+      1. supervisord.conf に実行スクリプトを入れる。 
    1. 実行記録 jobMaster.lock を作る。$uid を書き込む。
    1. crontab に、自分 (jobMaster.py) が落ちた時に、jobMaster.py -restart -uid uid を実行する。
    1. jobMaster.py -start/restart は、終了時に、jobMaster.lock を消す。crontab も消す。
@@ -67,6 +69,19 @@ setInterval+ajax by javascript in blade.php で、exe.py の進捗具合のモ�
     1. 
 1. askProc: データベースから貰う。
 
+## cron を supervisord から起動する。
+```
+cat supervisord.conf
+[program:cron]                                                                                                                     command=cron -f
+stdout_logfile=/tmp/cron.log
+redirect_stderr=true
+```  
+container 内で、
+```
+$service cron status 
+* cron is running
+```
+で確認。
 ## 作業手順
 1. 何はともあれ、jobMaster.py を動かす。(済)
 1. Controllerの変更
