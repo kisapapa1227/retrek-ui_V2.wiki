@@ -72,13 +72,14 @@ setInterval+ajax by javascript in blade.php で、exe.py の進捗具合のモ�
 ## cron を supervisord から起動する。
 ```
 cat supervisord.conf
-[program:cron]                                                                                                                     command=cron -f
+[program:cron]
+command=cron -f
 stdout_logfile=/tmp/cron.log
 redirect_stderr=true
 ```  
 container 内で、
 ```
-$service cron status 
+$service cron status
 * cron is running
 ```
 で確認。
@@ -113,10 +114,11 @@ $service cron status
    1. ジョブ終了
          1. addDb.py を呼んで、sList.db/sList$uid/db に追加する。
          1. readDb.py を呼んで、pdf を作る。
-
 1. -restart -uid uid : jobMaster.py が落ちていた場合に途中から再開する。
    1. 実行中は ~/jobMaster.lock を作成、user_id を書き込む。終了したら消す。
    1. crone で見張って、jobMaster.lock が存在した場合、user_id を読み出して、restart する。
+   2. 小さなことだが、実行中の exe.py があると無駄なので、
+      1. kill するか、継続するか？こだわらずに放置か、時間があったら kill かな。
 1. -ask -uid uid -pid pid: 進捗情報を取得する。実行中のジョブ番号+"###"に続いて
    1. 実行中のジョブ番号と指定した pid が一致する場合は、検索済みルート数、、、、経過時間、終了時刻などを返す。
    1. 一致しない場合は、ジョブリストを返す。
@@ -127,8 +129,12 @@ $service cron status
    1. なければ、通常通り multiSearch.blade の呼び出し
    1. あれば、multiProc.bladeへ
 
-## mutliProc.blade の詳細
+## mutliProc.blade の詳細（仕様）
 1. 「処理継続で戻る」を追加
 
 ## singleSearch.php の詳細（仕様）
 1. multiSearch.php と同様
+
+## dbManage.blade
+1. jobMaster.py の起動中は db の削除、復元（=上書き）は禁止する。
+   1. controller　から dbMange を呼ぶときにチェックする。
