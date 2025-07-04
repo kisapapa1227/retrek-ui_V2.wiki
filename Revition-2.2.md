@@ -40,16 +40,18 @@ setInterval+ajax by javascript in blade.php で、exe.py の進捗具合のモ�
        1. 開始時刻、実行時間、終了時刻など、multiProc.php で必要な物はデータベースで保持する。
 1. multiSearch/SingleSearch を呼んだ時、検索中なら、進捗画面へ移動する。
    1. Master where userId で 実行中がないか確認する。-> multiProc へ飛ぶ
-1. （ありえないけど）jobMaster が落ちたら再起動する？<-- 誰が？ sail で実行か？
+1. （ありえないけど）jobMaster が落ちたら再起動する。
    1. cron で再起動する。*1
 1. multiProc のボタンを
    1. 実行中の Master を落として、戻る。
    1. 実行のまま menu に戻る。1. 
 1. multiProc.blade の進捗表示に関して
-   1. askProc を利用、images/$uid/$substance.txt を読みに行く。
-   1. プロセスの有無、及び、kill するときは、無差別！人のjob も瞬殺。
-   1. <-- ~~別もあるけど、processId を持っている必要がある。~~ exe.py に $uid を付けてるので、これで選別できる。
-   1. singleSearch/multiSearchが並走する場合には？ 判断できないので、singleSearch は投入後に Masetr.db に登録する必要あり。
+   1. ~~askProc を利用、images/$uid/$substance.txt を読みに行く。~~
+   1. ~~プロセスの有無、及び、kill するときは、無差別！人のjob も瞬殺。~~
+   1. ~~<-- 別もあるけど、processId を持っている必要がある。 exe.py に $uid を付けてるので、これで選別できる。~~
+   1. ~~singleSearch/multiSearchが並走する場合には？ 判断できないので、singleSearch は投入後に Masetr.db に登録する必要あり。~~
+   1. single user, single job: ジョブ実行中には、検索設定画面を開かせない。
+   1. データベース任せで、自分では処理をしない。
 
 ## cron の仕事 (jobMaster.py -start が行う)
 1. 作業
@@ -59,15 +61,15 @@ setInterval+ajax by javascript in blade.php で、exe.py の進捗具合のモ�
    1. crontab に、自分 (jobMaster.py) が落ちた時に、jobMaster.py -restart -uid uid を実行する。
    1. jobMaster.py -start/restart は、終了時に、jobMaster.lock を消す。crontab も消す。
       1. 足す場合：(crontab -l ; echo * * * * * command) | crontab -
-      1. 消す場合：(crontab -l | grep -v commdna) | crontab -
+      1. 消す場合：(crontab -l | grep -v command) | crontab -
 1. cron で、ps aux | grep uid | grep jobMaster.py が無ければ、jobMaster.py -restart -uid uid で再実行。
    1. jobWatcher.py 
 
 1. askMakeScript($n,$l):変更なし
 1. multiProc($request)　<-- blade からの繰り返し
-    1. 初回:script を作る。
-    1. 
+    1. script を作り、jobMaster.py を起動する。それ以外の作業は、jobMaster.py へ移植。i.e.)ジョブ管理は Laravel から独立させる。
 1. askProc: データベースから貰う。
+    1. singleSearch/Proc 用に残すが、逐次探索では利用しない。
 
 ## cron を supervisord から起動する。
 ```
@@ -91,14 +93,14 @@ $service cron status
     1. 必要な物はすべて、askProc から貰う。持ち物は $uid/$db_type のみ。
     1. kRet は、sail, python, $uid を含むすべて止める。
     1. mRet でジョブを残したまま、menu の戻る。
-    1. デーベースへの追加 ? jobMaster の仕事
+    1. ~~デーベースへの追加 ?~~ jobMaster の仕事
 
 ## jobMaster.py の詳細(仕様)
-1. -start -uid uid -max_loop 10 -db_type=com データベースへ投入、動かす。
+1. -start -uid uid -max_loop 10 -db_type com データベースへ投入、動かす。
    1. テーブルを作る。
       1. master(user_id,max_loop,running_job,db_type,exp_time,abort)
       1. slave(user_id,script_id,smiles,substance_name,found_route,max_route,done,start_time,end_time)
-         1.abort: 再投入=ジョブが終了したが、found_route と max_route が一致しなかった場合に再計算
+         1. abort: 再投入=ジョブが終了したが、found_route と max_route が一致しなかった場合に再計算
    1. 両テーブル(master/slave)から、前のレコード where uid=$uid を delete する。 
       1. master/slave にレコードを update する
    1.　ジョブ(script)を非同期で逐次実行する。<-- &つきなので、仮に同期でもすぐに戻って来る！
