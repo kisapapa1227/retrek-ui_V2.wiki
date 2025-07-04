@@ -103,20 +103,20 @@ $service cron status
          1. abort: 再投入=ジョブが終了したが、found_route と max_route が一致しなかった場合に再計算
    1. 両テーブル(master/slave)から、前のレコード where uid=$uid を delete する。 
       1. master/slave にレコードを update する
-   1.　ジョブ(script)を非同期で逐次実行する。<-- &つきなので、仮に同期でもすぐに戻って来る！
+   1. ジョブ(script)を非同期で逐次実行する。<-- &つきなので、仮に同期でもすぐに戻って来る！
       1. done in slave が "ready"　でない場合は何もしない。
       1. master/slave の running_job/done,start_time を update する。
       1. 投入で、time.sleep でループ、終了待ち
          1. プロセスの有無をチェックする。<-- ps aux |grep exp.py | grep $uid
-         1. どこまで進んでいるかは txtを読みに行く。
+         1. どこまで進んでいるかは $substance.txtを読みに行く。
          1. 進捗があれば、master/salve (exp_time/found_route) を update
-         1. プロセスが無ければ、終了処理。slave の done="done"で終了
+         1. プロセスが無ければ、終了処理。
             1. found != route の場合、abort をカウントアップして、再実行。
-            1. slave の done="done"で終了。
+            1. slave の done="Complete"で終了。
    1. ジョブ終了
          1. addDb.py を呼んで、sList.db/sList$uid/db に追加する。
          1. readDb.py を呼んで、pdf を作る。
-1. -restart -uid uid : jobMaster.py が落ちていた場合に途中から再開する。
+1. -restart -uid uid : jobMaster.py が落ちていた場合に再開する。
    1. 実行中は ~/jobMaster.lock を作成、user_id を書き込む。終了したら消す。
    1. crone で見張って、jobMaster.lock が存在した場合、user_id を読み出して、restart する。
    2. 小さなことだが、実行中の exe.py があると無駄なので、
