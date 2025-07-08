@@ -140,3 +140,9 @@ $service cron status
 ## dbManage.blade
 1. jobMaster.py の起動中は db の削除、復元（=上書き）は禁止する。
    1. controller　から dbMange を呼ぶときにチェックする。
+
+## 動作確認中に起きた、cron/jobMaster.py の二重起動が起きた条件の検討
+1. jobWatcher.py が、jobMaster.py -uid $uid の有無を確認して再実行する。
+   1. CUIで、同時に、二つ jobMaster.py -restart を投げれば、起きるかもしれないが、cron 管理なので起こらない。
+1. jobMaster.py では、-start オプション時に、batch table 作成、jobMaster.lock 作成、正常終了時に削除する。
+ 
