@@ -146,3 +146,10 @@ $service cron status
    1. CUIで、同時に、二つ jobMaster.py -restart を投げれば、起きるかもしれないが、cron 管理なので起こらない。
 1. jobMaster.py では、-start オプション時に、batch table 作成、jobMaster.lock 作成、正常終了時に削除する。
  
+## 不具合:ルートが見つからなかった場合
+1. addDb.py が落ちる。
+   1. exe.py が見つからなかった場合に、要求数 smiles; と言う列を送ってくる。
+   1. 同じルートを削除でまとめると、反応なしのルートが一つ見つかる。<-- 反応ありのルートが一つと区別がつかない。
+   1. とりあえず、中途まで処理をすると、繋がりなし(len(connect)<1) になったら exit() <-- 検索条件は table に書き込み済み。
+1. readDb.py 側の処理。
+   1. 対応するテーブル (searchTable$pid)が無い場合のしょり、
