@@ -3,6 +3,7 @@
 1. 見つからない場合でも、検索条件をデータベースに登録する。
 1. 結果の head_pdf を作成する。名称、smilesの文字＋画像
 1. pptx は作らない。
+1. 関連ファイルは、make_report/addDb.py readDb.py
 
 ## pdf作成のパラメータの確認
 ```
