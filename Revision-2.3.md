@@ -28,5 +28,15 @@ const submit = () => {
         }
     });
 };
+変更後
+const submit = () => {
+    form.post(route('login'), {
+        onFinish: () => {
+document.getElementById('menu').click();
+        }
+    });
+};
 ```
-hasErrors なんてメソッドは定義されていない。（多分）ウィンドーが閉じられずに、再読み込みされ、多分、route('/')に戻って実行される。
+
+hasErrors なんてメソッドは定義されていない。（多分）ウィンドーが閉じられずに、再読み込みされ、route('/')に戻って実行される。
+$inertia もない。
