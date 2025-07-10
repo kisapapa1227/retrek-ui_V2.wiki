@@ -13,3 +13,20 @@ def head_page(head,page,hope):
 1. 反応式は ```[物質1,物質2,生成物]```
 1. 最後の物質を持ってくると、合成目的の smiles になる。smiles=head[1][-1][-1]
 1. 制御=Trueで止める、通常の処理時は、制御の配列が入っている。
+
+## 例の、login での frame が狭くなる件
+納品物のバグ。
+```
+const submit = () => {
+    form.post(route('login'), {
+        onFinish: () => {
+            if (!form.hasErrors()) {
+
+                this.$inertia.visit(route('user'));
+            }
+            form.reset('password');
+        }
+    });
+};
+```
+hasErrors なんてメソッドは定義されていない。（多分）ウィンドーが閉じられずに、再読み込みされ、多分、route('/')に戻って実行される。
