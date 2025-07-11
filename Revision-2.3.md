@@ -39,4 +39,10 @@ document.getElementById('menu').click();
 ```
 
 hasErrors なんてメソッドは定義されていない。（多分）ウィンドーが閉じられずに、再読み込みされ、route('/')に戻って実行される。
-$inertia もない。
+
+## 関連ファイル？
+in node_modules/@inertiajs/core/dist/index.esm.js 灰色に変えよう！
+
+## 小さな差し替え
+1. readDb.py : Route not found の時に、フラグファイル mission ok in read#{pid}normal.log を書き忘れ。 
+1. 上で、login.vue
