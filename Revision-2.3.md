@@ -38,11 +38,11 @@ document.getElementById('menu').click();
 };
 ```
 
-hasErrors なんてメソッドは定義されていない。（多分）ウィンドーが閉じられずに、再読み込みされ、route('/')に戻って実行される。
+hasErrors なんてメソッドは定義されていない。ログイン認証後にエラーで落ち、（多分、そのまま、ウィンドーが閉じられずに）、エラートラップで再読み込みされ、route('/')に戻って実行される。ログイン認証は済んでいるので、今度はログイン画面を経由せずに、メニュー画面を開く。
 
 ## 関連ファイル？
 in node_modules/@inertiajs/core/dist/index.esm.js 灰色に変えよう！
 
 ## 小さな差し替え
 1. readDb.py : Route not found の時に、フラグファイル mission ok in read#{pid}normal.log を書き忘れ。 
-1. 上で、login.vue
+1. addDb で、収束合成を含む場合に、ミスってる！
