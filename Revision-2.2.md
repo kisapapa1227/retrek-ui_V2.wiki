@@ -153,3 +153,11 @@ $service cron status
    1. とりあえず、中途まで処理をすると、繋がりなし(len(connect)<1) になったら exit() <-- 検索条件は table に書き込み済み。
 1. readDb.py 側の処理。
    1. 対応するテーブル (searchTable$pid)が無い場合のしょり、
+
+## 関連ファイル
+1. resouce/views/db.blade.php, dbManager.blade.php, menu.blade.php, multiProc.blade.php
+1. resources/js/Pages/Auth/Login.vue
+1. routes/web.php
+1. ReTReKpy/addDb.py, jobMaster.py, jobWatcher.py, readDb.py
+1. (installer)UninstallImages.sh
+1. docker/8.3/Dockerfile
