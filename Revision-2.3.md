@@ -47,4 +47,4 @@ in node_modules/@inertiajs/core/dist/index.esm.js 灰色に変えよう！
 1. readDb.py : Route not found の時に、フラグファイル mission ok in read#{pid}normal.log を書き忘れ。
 1. addDb.py : 重複を最大許容 (_product_only=False: 触媒が異なる、_include_subsets=True: 部分集合となる反応）に変える。 
 1. dbMange.blade.php : データベースの上書き、消去時に警告をする。
-1. addDb で、収束合成を含む場合に不具合！ (routeAnalyzer.py からの移植ミス)
+1. readDb で、収束合成を含む場合に不具合！ (routeAnalyzer.py からの移植ミス) v1.2 -> v1.3
