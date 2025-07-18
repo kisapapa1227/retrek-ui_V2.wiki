@@ -5,12 +5,17 @@
     1. 同じレベルの物は同じ軸にして良いのでは。
     1. 交差すると見にくいので、ここらへんも検討すべき。
 
-## 再確認
-1. そもそも番号で表すものは？
-   1. 反応だったので、最後の触媒が違うと同じにならない。
-   1. 生成物では->生成物だと触媒が違っても同じになってしまう。
-   1. variation と route で検討していたと思うがもう一度検討
-   1. 出て来る番号に意味はないので、多い routeで並び替えを行う。
+# readDb.py　(v1.5)
+(本当は addDb.py で済ませたいが、互換性の問題もあるので、ここでやろう）
+1. smiles 
+
+1. head_page での描画情報
+   1. ```head=[chemical,allData[int(routes[0])]['smiles'],hint]```
+   1. ```hint=[deepArrange(parent[show]),dummyParent(parent),easy]```
+   1. ```easy=str(len(parent['total']))+" variations from "+str(len(sim))+" routes over "+str(maxLoop)+" queries"```
+   1. ```head[1][-1][-1] : 生成物の smiles```
+   1. ```head[2][0]```
+1. '''deepArrange(parent[show])```
 
 ## pdf の画像サイズを適切にできないか？
 
