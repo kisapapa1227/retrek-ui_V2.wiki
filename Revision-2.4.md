@@ -5,7 +5,7 @@
     1. 同じレベルの物は同じ軸にして良いのでは。
     1. 交差すると見にくいので、ここらへんも検討すべき。
 
-# readDb.py　(v1.5)
+## readDb.py　(v1.5)
 (本当は addDb.py で済ませたいが、互換性の問題もあるので、ここでやろう）
 1. smiles 
 
@@ -16,6 +16,9 @@
    1. ```head[1][-1][-1] : 生成物の smiles```
    1. ```head[2][0]```
 1. '''deepArrange(parent[show])```
+
+## getReactionSummary()の戻り値
+1.hint[0]
 
 ## pdf の画像サイズを適切にできないか？
 
