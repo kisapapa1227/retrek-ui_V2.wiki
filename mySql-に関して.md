@@ -130,3 +130,45 @@ fi
                 mv $fno ${fno}.prev
         fi
 ```
+
+## 07/22/2025
+SQLSTATE[HY000] [1130] Host '172.22.0.7' is not allowed to connect to this MySQL server
+
+データベースへ接続するユーザーの権限の問題。デフォルトで問題なかったが、突然、エラーが出るようになった。
+retrek-ui/web_app での login 、及び、mySqlWatcher.sh ともに顕在化。
+1. mysql_docker に login して、mysql --password=password で接続はできる。
+```
+mysql> select host,user from mysql.user;
++-----------+------------------+
+| host      | user             |
++-----------+------------------+
+| localhost | healthchecker    |
+| localhost | mysql.infoschema |
+| localhost | mysql.session    |
+| localhost | mysql.sys        |
+| localhost | root             |
++-----------+------------------+
+5 rows in set (0.00 sec)
+```
+root@localhost に権限がないのが問題
+sail up で Bind for 0.0.0.0:3306 failed: port is already allocated.
+と出るようになったもの気になる。
+
+再インストール後
+
+```
+mysql> select host,user from mysql.user;
++-----------+------------------+
+| host      | user             |
++-----------+------------------+
+| %         | root             |
+| %         | sail             |
+| localhost | healthchecker    |
+| localhost | mysql.infoschema |
+| localhost | mysql.session    |
+| localhost | mysql.sys        |
+| localhost | root             |
++-----------+------------------+
+7 rows in set (0.00 sec)
+```
+root/sail では、外部のホストからでも接続可能
