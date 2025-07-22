@@ -151,10 +151,13 @@ mysql> select host,user from mysql.user;
 5 rows in set (0.00 sec)
 ```
 root@localhost に権限がないのが問題
+
+再インストールで解決するが、、
+
 sail up で Bind for 0.0.0.0:3306 failed: port is already allocated.
 と出るようになったもの気になる。
 
-再インストール後
+
 
 ```
 mysql> select host,user from mysql.user;
