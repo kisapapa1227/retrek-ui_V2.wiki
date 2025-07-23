@@ -134,6 +134,12 @@ fi
 ## 07/22/2025
 SQLSTATE[HY000] [1130] Host '172.22.0.7' is not allowed to connect to this MySQL server
 
+大本の原因は不明だが、状況の説明
+1. InstallStep3.sh の時に、「database retrek-ui」 を作りますか？と聞いて来ない場合がある。
+1. その場合には、/vendor/bin/sail up で、Bind for 0.0.0.0:3306 failed: port is already allocated.　とエラーが出るが、使える。
+1. この状態で、mysql が落ちて、mySqlWatcher.py で再起動を行ったときに、接続用 root/sail が作られない場合がある。
+   1. わかった気がする。InstallStep3.sh の途中で、crontab -l で mysql docker の残骸が起動されてしまうのでは？
+
 データベースへ接続するユーザーの権限の問題。デフォルトで問題なかったが、突然、エラーが出るようになった。
 retrek-ui/web_app での login 、及び、mySqlWatcher.sh ともに顕在化。
 1. mysql_docker に login して、mysql --password=password で接続はできる。
