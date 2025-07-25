@@ -1,4 +1,4 @@
-## 何故か、docker の再起動ではまった件
+## 何故か、docker の再起動ではまった件 (Revision 2.1 あたり）
 
 
 ```
@@ -27,7 +27,7 @@ $pwd
 $chmod -R 777 _data/
 でとりあえず、mysql は起動できるが、
 
-wewb上では
+web上では
 SQLSTATE[HY000] [1049] Unknown database 'retrek_ui'
 '''
 docker exec -it 68830383240b bash
@@ -43,9 +43,10 @@ mysql> show databases;
 | sys                |
 +--------------------+
 5 rows in set (0.00 sec)
-'''
+```
 ごちゃごちゃやって解決。
 ちゃん行ってるときは、retrek-ui がある。
+
 ```
 mysql> show databases;
 +--------------------+
