@@ -5,7 +5,7 @@
 use Illuminate\Support\Facades\Storage;
 
 /var/www/html/RetReKpy/sList.db
-return response->download($src,$dst); <-- ブラウザーが出て、一発。/var/www/html からの絶対ぱす。
+return response->download($src,$dst); <-- ブラウザーが出て、一発。絶対ぱすで指定可能。
 ```
 
 ### アップロードは、少し手間
