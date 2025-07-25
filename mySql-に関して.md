@@ -1,4 +1,4 @@
-## 何故か、docker の再起動ではまった件 (Revision 2.1 あたり）
+## 何故か、docker の再起動ではまった件 (Revision 2.0 運用初期）
 
 
 ```
@@ -44,8 +44,9 @@ mysql> show databases;
 +--------------------+
 5 rows in set (0.00 sec)
 ```
-ごちゃごちゃやって解決。
-ちゃん行ってるときは、retrek-ui がある。
+ごちゃごちゃと、原因、再現性の確認のため、再インストールを繰り返すと、勝手に解決。問題消失。
+ちゃん行ってるときは、retrek-ui がある。i.e.) 下記記載のように原因不明で、mySql のコンテナーが落ちたり、イメージーが消え切らないのが原因に思える。
+（システムのバグか？　仕様か? server の設定の問題か？ 不定期発生)
 
 ```
 mysql> show databases;
@@ -64,17 +65,16 @@ mysql> exit
 Bye
 bash-4.4# exit
 exit
-'''
+```
 一連の作業で、
-rm mysql.sock.lock (/var/lib/docker/volumes/retrek-ui_v2_sail-mysql/_data)が作られるが、コンテナーからでても消えない！
+mysql.sock.lock (/var/lib/docker/volumes/retrek-ui_v2_sail-mysql/_data)が作られるが、コンテナーからでても消えない！
 
 ## 対応
 1. mysql のクライアントを準備して、下記のscriptをcronで回す。
-1. mysql container が落ちていないかの確認
-1. table retrek-ui の内容が更新されていれば、バックアップをする。
-1. 落ちていれば、mysql container を立ち上げる。
-1. table retrek-ui が消えていれば、リストアする。
-
+   1. mysql container が落ちていないかの確認
+   1. table retrek-ui の内容が更新されていれば、バックアップをする。
+   1. 落ちていれば、mysql container を立ち上げる。
+   1. table retrek-ui が消えていれば、リストアする。
 ```
 cat mySqlWatcher.sh
 #!/bin/sh
@@ -132,17 +132,18 @@ fi
         fi
 ```
 
-## 07/22/2025
+## 別種の不具合 (Revision 2.3 へのアップデート直後 07/22/2025)
+web上で、
+
 SQLSTATE[HY000] [1130] Host '172.22.0.7' is not allowed to connect to this MySQL server
 
-大本の原因は不明だが、状況の説明
+大本の原因は不明だが、状況の説明と推測（勝手に問題消失するので、再現性が取りにくい）
 1. InstallStep3.sh の時に、「database retrek-ui」 を作りますか？と聞いて来る場合がある。
-1. /vendor/bin/sail up で、Bind for 0.0.0.0:3306 failed: port is already allocated.　とエラーが出るが、使える。
-1. この状態で、mysql が落ちて、mySqlWatcher.py で再起動を行ったときに、接続用 root/sail が作られない場合がある。
-   1. わかった気がする。InstallStep3.sh の途中で、crontab -l で mysql docker の残骸が起動されてしまうのでは？
+1. /vendor/bin/sail up で、Bind for 0.0.0.0:3306 failed: port is already allocated.　と出るが、使える。
+1. この状態で　mySqlWatcher.py で落ちたmysql の再起動を行うと、接続用 root/sail が作られないのでは？
+   1. 推測では、InstallStep3.sh の途中で、crontab -l で mysql docker の残骸が起動されてしまうのでは？
 
-データベースへ接続するユーザーの権限の問題。デフォルトで問題なかったが、突然、エラーが出るようになった。
-retrek-ui/web_app での login 、及び、mySqlWatcher.sh ともに顕在化。
+データベースへ接続するユーザーの権限の問題として顕在化する。retrek-ui/web_app での login 、及び、mySqlWatcher.sh が正常に動かなくなる。
 1. mysql_docker に login して、mysql --password=password で接続はできる。
 ```
 mysql> select host,user from mysql.user;
@@ -159,13 +160,7 @@ mysql> select host,user from mysql.user;
 ```
 root@localhost に権限がないのが問題
 
-再インストールで解決するが、、
-
-sail up で Bind for 0.0.0.0:3306 failed: port is already allocated.
-と出るようになったもの気になる。
-
-
-
+再インストールで解決すると
 ```
 mysql> select host,user from mysql.user;
 +-----------+------------------+
@@ -182,3 +177,6 @@ mysql> select host,user from mysql.user;
 7 rows in set (0.00 sec)
 ```
 root/sail では、外部のホストからでも接続可能
+
+sail up で Bind for 0.0.0.0:3306 failed: port is already allocated.
+と出るようになったもの気になる。
