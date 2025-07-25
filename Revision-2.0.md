@@ -3,12 +3,12 @@
 ~~PHPでの、コード自体は　$IP = $_SERVER['REMOTE_ADDR'];~~ blade.php では関数 asset が使える。
 1. 関連ファイルは、multiSearch.blade.php,db.blade.php,dbManage.blade.php,
 let path="{{asset('images')}}";
-1. scores:                  "RDScore\t"
+1. 表に　scores:                  "RDScore\t"
                   "CDScore\t"
                   "STScore\t"
                   "ASScore\t"
                   "IntermediateScore\t"
-                  "TemplateScore")CC(C(=O)NO)c1ccoc1C(C)C(=O)NO
+                  "TemplateScore")CC(C(=O)NO)c1ccoc1C(C)C(=O)NO の説明を加える。
 
 ## mysql につながらなくなった件
 docker 起動で翌日に接続したら、データベースがつながらない。<br>
@@ -26,6 +26,9 @@ sh InstallStep4.sh;sh InstallStep3.sh と再インストールすると、<br>
    INFO  Preparing database.
 ```
 mysql コンテーナーが、shutdown されているのが原因 (Debian linux)。
+
+何故か、mySql container と cloud server の相性が悪い。
+不具合、及び、その対応は、[mySql の不具合まとめ](https://github.com/kisapapa1227/retrek-ui_V2/wiki/mySql-%E3%81%AB%E9%96%A2%E3%81%97%E3%81%A6)に記載する。
 
 ## register 後に、自動ログインで menu へ進む
 1. auth.php に<br>
