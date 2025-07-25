@@ -1,4 +1,5 @@
 ## 後処理を行うために、共通道具などの整理
+version 1.6
 
 1. 現状
    1. routeAnalyer.py : sub.txt から直接 pdf ファイルを作成する。
@@ -18,13 +19,7 @@
       1. ここに sail 以外で書き込むと、permission の問題が生じて、sail で上書きが出来なくなる。要注意
    1. imageMagic (identify/convert) は　/usr/bin で共通
    1. log は作る？　readDb$pid$Normal.log があるし、いいでしょ
-1. 処理：drop/thumbnail/db_list
-
-1. 移動する関数
-   1. smiles2svg(dr)が必要　<- デフォルト引数は外す。-> smiles2svg(smiles,name,dr,size=200)
-       1. 自分(readDb.py 内)で関数化しておく。dr=getDW()
-   1. class openReport:
-      1. scale, _magic_x, ppx,ppy
-1. 作る関数
-   1. ~~getWD()/setWD() : svg を保存しておく temporary:デフォルト引数はロード時の値を用いるので関数化は無理！~~
-   1. 
+1. dbTools.py との分離 <-- ok
+1. statDb.py の検討
+   1. とりあえず、dbTools も利用して、独立したルート数、生成物の種類、独立したルート数(部分集合を除く）
+   1. カップリング、あるいは、側鎖ではなく、分子骨格が変化した回数 <-- あれで行けるのでは？
