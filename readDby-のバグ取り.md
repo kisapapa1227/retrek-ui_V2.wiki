@@ -1,6 +1,8 @@
+## ver1.3 -> ver1.4
+
 ## 流れ
 1. addDb.py で解析、データベースに smiles と connectを登録する。
-    1. smiles は RetRec の出力、```[[smiles11, smiles12, > , semile13],[],,,]```
+    1. smiles は RetReK の出力、```[[smiles11, smiles12, > , semile13],[],,,]```
     1. ```connect [[smiles, [a1],[a2],a3, a4,a5, a6, [a7],,,]``` 
 1. connect の説明
     1. smiles 生成前の smiles
