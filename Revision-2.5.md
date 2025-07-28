@@ -13,6 +13,12 @@
 1. readDb.py から主要パーツは流用する。
    1. --> 切り離して dbTools.py にまとめておこう。
 
+## routeAnalyer を (addDb.py+readDb.py+dbTools.py)に書き換える。
+1. exe.py から呼び出しの、routeAnalyzer.py を置き買える。
+   1. tmp${uid}.db が存在するなら、消去する。
+   1. addDby.py -u $uid -s acync.sh -d /var/www/html/public/images -database tmp${uid}.db
+   1. readBy.py -u $uid -id 1 -d /var/www/html/public/images/${uid}/report/ -database tmp${uid}.db -chem $substance
+
 ## インターフェースの検討 statDb.py
 1. 入口として
    1. recordの受け取りが複数で、headPage が作れるか検討しよう。
