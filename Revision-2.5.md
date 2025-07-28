@@ -14,13 +14,21 @@
    1. --> 切り離して dbTools.py にまとめておこう。
 
 ## routeAnalyer を (addDb.py+readDb.py+dbTools.py)に書き換える。
-1. exe.py から呼び出しの、routeAnalyzer.py を置き買える。
-   1. tmp${uid}.db が存在するなら、消去する。
-   1. addDby.py -u $uid -s acync.sh -d /var/www/html/public/images -database tmp${uid}.db
-   1. readBy.py -u $uid -id 1 -d /var/www/html/public/images/${uid}/report/ -database tmp${uid}.db -chem $substance
+1. exe.py から呼び出しの、routeAnalyzer.py を置き変える。
+   1. ```db=tmp${uid}.db``` が存在するなら、消去する。
+   1. ```addDby.py -u $uid -s acync.sh -d /var/www/html/public/images -database $db```
+   1. ```readBy.py -u $uid -id 1 -d /var/www/html/public/images/${uid}/report/ -database $db -chem $substance```
+1. データベースに追加する。addDb (RetRekController.php)
+   1. ~~無駄だけど、放置で良いのでは　```addDb.py ... -database sList${uid}.db```~~
+   1. 後で、編集機能が必要なので、作っておく。 ``` editDd.py -rm/cp/mv -id 1 2 3 -s src.db -d dst.db ``` 
 
 ## インターフェースの検討 statDb.py
 1. 入口として
    1. recordの受け取りが複数で、headPage が作れるか検討しよう。
 1. 頑張って、readDb.py の汎用部分を切り離して、dbTools.py を作成しよう。
+1. 
+
+## 変更ファイル
+1. exe.py
+1. addDb.py/readDb.py/dbTools.py
 1. 
