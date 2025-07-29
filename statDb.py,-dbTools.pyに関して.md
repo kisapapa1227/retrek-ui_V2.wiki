@@ -3,13 +3,13 @@ version 1.6
 
 1. 現状
    1. routeAnalyer.py : sub.txt から直接 pdf ファイルを作成する。
-   1. addDb.py : sub.rxt を処理して、sList.db に登録する。
+   1. addDb.py : sub.txt を処理して、sList.db に登録する。
    1. readDby.py : sList.db から、pdf/pptx ファイルを作成する。
 1. Revision 2.5 での変更
-   1. routeAnalyzer.py はエリアス (addDb.py/readDb.py pptx/readDb.py drop)：単発探索の時は、~~そっと、db に登録して drop する。「データベースに登録する」ボタンでフラグファイルを作って、${uid}Keep、戻るとき、消す、消さないを準備する？作業的にはエレガントだが、データベース上の unique id が不連続になるのでアグリー~~
+   1. routeAnalyzer.py はエリアス化 (addDb.py/readDb.py pptx/readDb.py drop)：単発探索の時は、~~そっと、db に登録して drop する。「データベースに登録する」ボタンでフラグファイルを作って、${uid}Keep、戻るとき、消す、消さないを準備する？作業的にはエレガントだが、データベース上の unique id が不連続になるのでアグリー~~
       1. 使い捨てデータベース、${uid}tmp.db を作る。ここからデータを複製、戻る時にはデータベースを削除する。
    1. addDb.py : 同一
-   1. readDb.py : 基本は、同じだが、pdf/pptx 関連や、前処理部分は dbTools.py に分ける。
+   1. readDb.py : 同一機能だが、pdf/pptx 関連、前処理部分は dbTools.py に分ける。
    1. statDb.py : 複数のレコードの比較、汎用バーツは dbTools.py を利用する。
 
 ## readDb.py 流れの確認
@@ -22,4 +22,12 @@ version 1.6
 1. dbTools.py との分離 <-- ok
 1. statDb.py の検討
    1. とりあえず、dbTools も利用して、独立したルート数、生成物の種類、独立したルート数(部分集合を除く）
+```
+python3 make_reports/statDb.py -ids 1 2 3 -database sListyukiyuki.db
+{
+1: {'routeNumber': 43, 'chemicalNumber': 48, 'fullRouteNumber': 35}, 
+2: {'routeNumber': 51, 'chemicalNumber': 53, 'fullRouteNumber': 43}, 
+3: {'routeNumber': 51, 'chemicalNumber': 53, 'fullRouteNumber': 43}}
+```
+      1. routeNumber:得られたルート数、chemicalNumber: 反応に関与する物質の数、fullRouteNumber: 部分集合の除去後
    1. カップリング、あるいは、側鎖ではなく、分子骨格が変化した回数 <-- あれで行けるのでは？
