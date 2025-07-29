@@ -7,7 +7,7 @@
       1. searchList(id integer primary key, user text, uname text, email text, smiles text, cSmiles text, date text, substance text, loop integer, factors text, options text);
       1. parent(id integer, total text, sub text)
       1. {sTable}" (route int, connect_list text, smiles_list text, info_list text)
-1. searchList が検索条件で、レコード id の割り当て
+1. searchList が検索条件で、primary id の割り当て
 1. parent ??: id で紐づけ、total/sub ,生成物/触媒含むの経路の要約
 1. {sTable}=sTable#id : 探索ルートの結合データー
 
