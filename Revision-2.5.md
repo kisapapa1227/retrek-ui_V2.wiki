@@ -20,7 +20,8 @@
    1. ```readBy.py -u $uid -id 1 -d /var/www/html/public/images/${uid}/report/ -database $db -chem $substance```
 1. データベースに追加する。addDb (RetRekController.php)
    1. ~~無駄だけど、放置で良いのでは　```addDb.py ... -database sList${uid}.db```~~
-   1. 後で、編集機能が必要なので、作っておく。 ``` editDd.py -rm/cp/mv -id 1 2 3 -s src.db -d dst.db ``` 
+   1. 後で、編集機能が必要なので、作っておく。 ``` editDd.py -rm/cp/mv -id 1 2 3 -src src.db -dst dst.db ``` 
+   1. routeAnalyzer.py との互換性で、標準出力に substance#1:name を出力する。
 
 ## インターフェースの検討 statDb.py
 1. 入口として
@@ -31,4 +32,4 @@
 ## 変更ファイル
 1. exe.py
 1. addDb.py/readDb.py/dbTools.py
-1. 
+1. RetReKController.php
