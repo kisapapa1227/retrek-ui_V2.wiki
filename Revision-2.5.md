@@ -38,6 +38,8 @@ oooooooo [2] [2] <-- 288 97 0
    1. ii が減少するときは、分解合成
    1. ii が変わらずに、iii が変化する時は
 1. easy だが、vi が 0 の反応は退屈なので除く。
+1. 合成物の特徴が重要では？今回例では
+   1. 環状構造がいくつあるか？
 
 ## routeAnalyer を (addDb.py+readDb.py+dbTools.py)に書き換える。
 1. exe.py から呼び出しの、routeAnalyzer.py を置き変える。
