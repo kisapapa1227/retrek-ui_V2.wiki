@@ -30,4 +30,9 @@ python3 make_reports/statDb.py -ids 1 2 3 -database sListyukiyuki.db
 3: {'routeNumber': 51, 'chemicalNumber': 53, 'fullRouteNumber': 43}}
 ```
       1. routeNumber:得られたルート数、chemicalNumber: 反応に関与する物質の数、fullRouteNumber: 部分集合の除去後
-   1. カップリング、あるいは、側鎖ではなく、分子骨格が変化した回数 <-- あれで行けるのでは？
+   1. 分子骨格の推移: [p1,p2,p3,p4]=analyzeCoreChanges(mols)
+      1. p1: 骨格が反応により変化したか？ oxooooo とか
+      1. p2: 変化した回数
+      1. p3: 骨格内の環状構造外の原子数：結合構造の変化
+      1. p4: 環状構造の数
+
