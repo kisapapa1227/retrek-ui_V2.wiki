@@ -1,7 +1,7 @@
 ## 探索パラメータの影響を可視化するための比較表の作成
 
 ## 基本的な流れと、草案
-1. readDb.py をバージョンアップ対応か、独立にするか？
+1. ~~readDb.py をバージョンアップ対応か、独立にするか？~~ 統計用に statDb.py を作成。詳しくは Annex 参照。 
 1. 入力はデータベースからの読み込み。
 1. head_page、比較表を作成、反応系は書かない。
 1. 注目点など変更する自由度を残しておこう。統計値の取り方は要件等
@@ -52,10 +52,10 @@ oooooooo [2] [2] <-- 288 97 0
    1. routeAnalyzer.py との互換性で、標準出力に substance#1:name を出力する。
 
 ## インターフェースの検討 statDb.py
-1. 入口として
-   1. recordの受け取りが複数で、headPage が作れるか検討しよう。
-1. 頑張って、readDb.py の汎用部分を切り離して、dbTools.py を作成しよう。
-1. 
+1. ルートを解析する。ページを作る。
+   1. routeEvaluation (menu.blade.php, web.php, RetReKController.php, routeEvaluation.blade.php) 
+1. dbManage.blade.php などと流れは一緒
+   1. レコード毎に、routes のデータは違うので、処理できるだけのデーターは受け取っておこう。
 
 ## 変更ファイル
 1. exe.py
