@@ -1,4 +1,4 @@
-## Revision 2.5 で web 上で作画をするための検討
+## Revision 2.5 で web 上で反応を可視化する手順の検討
 
 1. 当然、構造式は rdkit 作って置いたものを張り付ける。
 1. canvas も構造化すれば、そのまま pdf/pptx の作画用に使えるのでは？ <-- 逆に、Revision 2.4 の流用が楽だろうか？
@@ -11,6 +11,15 @@
 1. 及び、crone で見張って、総容量（指定可能）を超えたら、古い方（作成日時）から消す道具を回しておこう。
    1. readDb.py のマイナー変更。
 
-## 描画場所に関して
-1. readDb.py では、page.drawImage(dr+"/"+fn,,,)とsmiles2svg(dr=input_dir)
+## 描画場所、手順に関して
+1. readDb.py/dbTools.py では、page.drawImage(dr+"/"+fn,,,)とsmiles2svg(dr=input_dir)
+1. readDb.pyは、データベースから読み出すので、自己完結で問題なし。ただし、ルート public/images は固定。
+1. 当然、無い時に作る、ある時は、作らない。 web で利用する場合は pdf に関係なく、svg のみを作る。
+1. 流れの確認
+   1. addDby.py でテーブルを作る。
+   1. readDb.py で
+       1. pdf/pptx の場合、ディレクトリーの存在確認し、無ければ svg 作る。
+       1. web の場合、RetRekController.php で routeAnalyzer.blade.php を呼ぶ前に確認する。
+       1. thumbnail は、当面、現状維持する。
 
+## readDb.py の変更 (ver 1.7)
