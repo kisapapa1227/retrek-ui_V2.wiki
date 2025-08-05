@@ -30,3 +30,9 @@
        1. 親の位置から xx だけ左にずらすし、オブジェクトとして登録。
        1. この反応の触媒のオブジェクトを作る。
 
+## --> ver1.6
+1. class 管理、汎用描画ルーチンなどは、dbTool.py に分離する。
+
+## --> ver1.7
+1. （時間のかかる）svgの作成、public/images/$uid/$data　にためておく。<-- svg + readDb.info (作成日+容量）
+1. 消す道具に関して、svgClean.py -G 10 -d public/images
