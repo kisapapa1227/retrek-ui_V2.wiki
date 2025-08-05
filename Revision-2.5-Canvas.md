@@ -20,6 +20,14 @@
    1. readDb.py で
        1. pdf/pptx の場合、ディレクトリーの存在確認し、無ければ svg 作る。
        1. web の場合、RetRekController.php で routeAnalyzer.blade.php を呼ぶ前に確認する。
-       1. thumbnail は、当面、現状維持する。
+       1. thumbnail/head_page は、当面、現状維持する。
 
-## readDb.py の変更 (ver 1.7)
+## readDb.py/dbTools.py の変更 (ver 1.7)
+1. 流れの確認
+   1. makeSgv -> smile2svg で
+   1. smile2svg ですることは
+      1.
+      1.
+      1.
+      1.
+      1.
