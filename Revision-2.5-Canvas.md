@@ -2,6 +2,8 @@
 
 1. 当然、構造式は rdkit 作って置いたものを張り付ける。
 1. canvas も構造化すれば、そのまま pdf/pptx の作画用に使えるのでは？ <-- 逆に、Revision 2.4 の流用が楽だろうか？
+1. 画像ファイルは、$uid/$date/route/#n.. に保存する。ここから、pdf/pptx/web で利用する。画像容量を計算して、例えば、20Gbを超えた場合、古い物か削除する。
+     1. (cron 登録は手作業で)、make_report/cleanSvg.py を一日一回くら動かそう。 
 
 ## 描画の準備とは？
 1. テンポラリーの画像ファイルの単位は？
@@ -41,3 +43,6 @@
    1. smile2svg(smiles,fn,size,dr=dr),page.drawImage(dr+fn,x0,y0)
       1. makeSvg/smile2svg に引数を付ける。他の箇所との互換性がちょっと怖い。
       1. makeSvg に付けよう。
+
+## （準備ができたので）頑張って
+1. 
