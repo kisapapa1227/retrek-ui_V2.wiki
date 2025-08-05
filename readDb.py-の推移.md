@@ -40,3 +40,4 @@
 ## --> ver1.7
 1. （時間のかかる）svgの作成、public/images/$uid/$data　にためておく。<-- svg + readDb.info (作成日+容量）
 1. 消す道具に関して、svgClean.py -G 10 -d public/images
+1. 詳しくは Revision 2.5 Canvas に記載
