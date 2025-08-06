@@ -47,5 +47,8 @@
 ## statDb.py/RetRekController.php/routeEvaluation.blade.php のデータのやり取り
 1. 全レコード分をprm[stat]のjson/仮想配列で受け渡す。
 
-## （準備ができたので）頑張って
+## 座標、描画手順に関して
+1. もともと、readDb.py の makeObject(page,connect,image_size) で描画情報を作成しているので、これに準ずる情報が必要になる。
+1. テキストデータなら、大したことないので、一気に行くか。
+1. i.e) statDb.py から makeObject を呼び出し、RetReKController.php で JSON に変換する。
 1. 
