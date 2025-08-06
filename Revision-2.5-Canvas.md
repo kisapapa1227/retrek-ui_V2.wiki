@@ -44,5 +44,8 @@
       1. makeSvg/smile2svg に引数を付ける。他の箇所との互換性がちょっと怖い。
       1. makeSvg に付けよう。
 
+## statDb.py/RetRekController.php/routeEvaluation.blade.php のデータのやり取り
+1. 全レコード分をprm[stat]のjson/仮想配列で受け渡す。
+
 ## （準備ができたので）頑張って
 1. 
