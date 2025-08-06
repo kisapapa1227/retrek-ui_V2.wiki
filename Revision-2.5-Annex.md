@@ -54,3 +54,11 @@ $prm=$prm+$this->statForEval($db_type,$uid,0);
 ```
 これを全レコード分受け取っておくとか？
 そもそもが、statDb.py -ids [] で複数に対応できるはずなので、インターフェースを調整しよう。
+1. 描画情報(makeObject)も貰っておこう。-> こいつも書き出して置くか？本来はページ幅、画像サイズにより変化するので、web用に固定を書き出すか、後処理をする前提にするか？
+そのまま、コマンドを出せばよいのでは？
+   1. page=web として
+   1. ```i.e.)page.drawImage(ddd+item['svg'][0],x0,y0)--? fn.svg,x0,y0```
+   1. ``drawArrow(x0,y0,x1,y1) line,x0,y0,x1,y1;,,と言った感じ。
+
+1. 描画情報とは？
+   1. route 毎に、obj
