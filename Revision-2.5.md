@@ -4,7 +4,7 @@
 1. ~~readDb.py をバージョンアップ対応か、独立にするか？~~ 統計用に statDb.py を作成。詳しくは Annex 参照。 
 1. 入力はデータベースからの読み込み。
 1. head_page、比較表を作成、反応系は書かない。
-1. 注目点など変更する自由度を残しておこう。統計値の取り方は要件等
+1. 注目点など変更する自由度を残しておこう。統計値の取り方は要検討
    1. similarityで整理、反応数で整理、とか、i.e. カップリングの有無とか
    1. <-- パラメターの設定画面が必要になる。
 1. 複数のレコードを相手にすることになるので、readDb.py の骨組みでは対応困難
@@ -59,5 +59,6 @@ oooooooo [2] [2] <-- 288 97 0
 
 ## 変更ファイル
 1. exe.py
-1. addDb.py/readDb.py/dbTools.py
+1. addDb.py/readDb.py/dbTools.py, statDb.py, cleanSvg.py
 1. RetReKController.php
+1. routeEvaluation.blade.php
