@@ -51,4 +51,17 @@
 1. もともと、readDb.py の makeObject(page,connect,image_size) で描画情報を作成しているので、これに準ずる情報が必要になる。
 1. テキストデータなら、大したことないので、一気に行くか。
 1. i.e) statDb.py から makeObject を呼び出し、RetReKController.php で JSON に変換する。
-1. 
+
+## 座標系の変換が微妙に面倒
+1. 座標系の計算に関して
+   1. dbTools.py で canvas 用に座標系を計算する。
+   1. pdf で吐き出された座標を RetRekController.php で成形する。
+   1. routeEvaluation.blade.php で調整する。
+1. pdf/canvas の描画プリミティブの差異
+   1. 原点 pdf:左下 (上がプラス）、canvas: 左上（下がプラス）
+   1. 画像 pdf:左下のサイズ
+1. <---- むしろ、座標系が一致する pptx を使った方が楽では？ 矢印がobject の張り込みなので、これはこれで地獄。
+1. statDb.py で、canvas 用の座標を計算しよう。
+   1. 配列を作り、pdf の座標系でスタックしておく。closePage で座標変換して標準出力へ。
+1. routeEvaluation.blade.php
+   1. 選択、表示、確認、ダウンロード
