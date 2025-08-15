@@ -10,7 +10,7 @@ version 1.6
       1. 使い捨てデータベース、${uid}tmp.db を作る。ここからデータを複製、戻る時にはデータベースを削除する。
    1. addDb.py : 同一
    1. readDb.py : 同一機能だが、pdf/pptx 関連、前処理部分は dbTools.py に分ける。
-   1. statDb.py : 複数のレコードの比較、汎用バーツは dbTools.py を利用する。
+   1. statDb.py : 複数のレコードの比較、汎用パーツは dbTools.py を利用する。
 
 ## readDb.py 流れの確認
 1. local での作業は、i.e.) 自分でやるだけなら、後処理は、わざわざ、cloud server でなく、sList.db をダウンロードして、ローカルで回した方が楽そう。
