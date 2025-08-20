@@ -58,6 +58,15 @@ oooooooo [2] [2] <-- 288 97 0
 1. dbManage.blade.php などと流れは一緒
    1. レコード毎に、routes のデータは違うので、処理できるだけのデーターは受け取っておこう。
 
+## 特定の物質が含む反応、含まない反応を選択する。
+1. SMILES と画像のデータ(ファイル名）を受け取る。
+   1. smiles とファイル名の紐付けが必要：svgFile.info に　smiles を加える。
+   1. statDb.py　<-- drawImage
+   1. RetRekController.php : statDb.py の出力の start-forEval/end-forEval より抽出する。
+
+1. テーブルを作る。含む、含まない、どちらでも。
+
+
 ## 変更ファイル
 1. exe.py
 1. addDb.py/readDb.py/dbTools.py, statDb.py, cleanSvg.py
