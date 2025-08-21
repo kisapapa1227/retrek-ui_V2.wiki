@@ -12,7 +12,8 @@
 1. ファイルの容量は、破壊的に大きいわけではないので、$user/$date でディレクトリーを作ろう。
 1. 及び、crone で見張って、総容量（指定可能）を超えたら、古い方（作成日時）から消す道具を回しておこう。
    1. readDb.py のマイナー変更 (--> v1.7)。
-   1. 下記に、makeSvg/smile2svg/cropSvg の流れを考えると、svgFiles.info　を作って、ファイル名、画像サイズ(sx,sy)を保存する。
+   1. 下記に、makeSvg/smile2svg/cropSvg の流れを考えると、svgFiles.info　を作って、~~ファイル名、画像サイズ(sx,sy)~~ ファイル名、画像サイズ(sx,sy)、及び、smiles を保存する。
+
 
 ## 描画場所、手順に関して
 1. readDb.py/dbTools.py では、page.drawImage(dr+"/"+fn,,,)とsmiles2svg(dr=input_dir)
