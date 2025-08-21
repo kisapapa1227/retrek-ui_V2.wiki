@@ -50,3 +50,4 @@
    1. 縦軸の微調整
 1. (dbTools.py）
    1. drawImage/drawLine で、逐次描画するのではなく、一端スタック(page.stack)に貯めて、stroke で一括描画に変更。
+   1. readDb.info に smiles を加える。
