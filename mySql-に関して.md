@@ -180,3 +180,5 @@ root/sail では、外部のホストからでも接続可能
 
 sail up で Bind for 0.0.0.0:3306 failed: port is already allocated.
 と出るようになったもの気になる。
+
+Bind for 0.0.0.0:1025 fairoot@instance-20250410-065246:/home/kisa/work/retrek-ui_V2#                  │led: port is already allocated # at 2025/08/22 <-- mail-pit
