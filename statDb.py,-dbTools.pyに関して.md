@@ -22,7 +22,33 @@ version 1.6
 1. dbTools.py との分離 <-- ok
 1. statDb.py の検討
    1. とりあえず、dbTools も利用して、独立したルート数、生成物の種類、独立したルート数(部分集合を除く）
+
+## statDb.py
+1. easyGetReaction (pid,cur)
+1. getLink <-- 反応を生成物で数値化する。
 ```
+newInfo[route#id]=[9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+index=
+{'COc1ccc(C(=O)c2ccc(OC)cc2O)c(O)c1': 0, 'COc1ccc(C(=O)c2ccc(C(=O)Cl)cc2O)c(O)c1': 1, 'COc1ccc(C(=O)c2ccc(C(=O)O)cc2O)c(O)c1': 2, 'COc1ccc(C(=O)c2ccc(C#N)cc2O)c(O)c1': 3, 'COc1ccc(C(O)c2ccc(C#N)cc2O)c(O)c1': 4, 'N#Cc1ccc(Br)c(O)c1': 5, 'N#Cc1cccc(O)c1': 6, 'COc1cccc(C#N)c1': 7, 'COc1cccc(C(N)=O)c1': 8, 'N': 9}'''
+   1. あるルートでの生成物[9, 8, 7, 6, 5, 4, 3, 2, 1, 0]とは、'N','COc1cccc(C(N)=O)c1'と推移する。
+1. newList,idx=getNewList(newInfo)
+```
+newList=
+[[[9, 8, 7, 6, 5, 4, 3, 2, 1, 0], [300]], [[9, 11, 10, 5, 4, 3, 2, 1, 0], [297]], 
+```
+   1. 上を固めた物。idx=[300,297,,,,]と参照用リスト
+1. getReactionSummary
+```
+[[[[300], [0, 42, 2, 40, 43, 44, 46, 37, 48, 26]], [[297], [0, 30, 3, 43, 44, 46, 37, 48, 26]], [[296, 295], [1, 31, 40, 43, 44, 46, 37, 48, 26]],
+```
+   1. 同じ生成物の物をまとめた。
+```
+1. 結果として、
+   1. hint[0]は、getReactionSummary
+   1. hint[1]は、
+   1. hint[2]は、
+   1. hint[3]は、すべてのルート
+
 python3 make_reports/statDb.py -ids 1 2 3 -database sListyukiyuki.db
 {
 1: {'routeNumber': 43, 'chemicalNumber': 48, 'fullRouteNumber': 35}, 
