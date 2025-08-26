@@ -3,10 +3,10 @@
 
 ```
 $sh InstallStep4.sh # コンテナーを止めて、イメージを削除のスクリプト
-$service stop docker
-$service stop docker.socket
+$service docker stop
+$service docker.socket stop
 $rm -rf /var/lib/docker
-$service start docker
+$service docker start
 $sh InstallStep2.sh ;sh InstallStep3.sh
 # mysql が起動しない。
 $docker ps -a
