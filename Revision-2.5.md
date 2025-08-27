@@ -66,6 +66,11 @@ oooooooo [2] [2] <-- 288 97 0
 
 1. テーブルを作る。含む、含まない、どちらでも。
 
+## データベースの編集：必要なレコードを切り出す。
+1. dbManage.blade.php で、新たに選択したレコードでデータベースを作ってダウンロードする。
+1. 選択方法は、レコードの削除、pdf の作成と共通で問題なし。db_new のラベル
+1. RetRekController.php で、edit -cp -ids #1 #2 .. -src src.db -dst dst.db
+1. downloader を付ける。
 
 ## 変更ファイル
 1. exe.py
