@@ -14,6 +14,12 @@
    1. readDb.py のマイナー変更 (--> v1.7)。
    1. 下記に、makeSvg/smile2svg/cropSvg の流れを考えると、svgFiles.info　を作って、~~ファイル名、画像サイズ(sx,sy)~~ ファイル名、画像サイズ(sx,sy)、及び、smiles を保存する。
 
+## 関連性のない情報
+```
+        td.style.setProperty("width","300px");
+```
+
+ES2022 (ECMAScript 2022)
 
 ## 描画場所、手順に関して
 1. readDb.py/dbTools.py では、page.drawImage(dr+"/"+fn,,,)とsmiles2svg(dr=input_dir)
