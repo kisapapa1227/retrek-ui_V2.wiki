@@ -185,3 +185,5 @@ Bind for 0.0.0.0:1025 fairoot@instance-20250410-065246:/home/kisa/work/retrek-ui
 
 ## 作業手順：試しで、、、
 やはり、reboot/sevice apache2 stop で、再インストールが話が速い。
+
+## About Version 2.5 上の問題で解決に関して
