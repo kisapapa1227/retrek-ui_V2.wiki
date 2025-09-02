@@ -4,4 +4,21 @@
 1. exe.py がメモリーで落ちた場合
    1. 1000 以上ある場合にするか、
    1. 二度目が一度目と同じところで落ちたら、それだとする。
-1. バックエンドの負荷を表示する
+1. バックエンドの負荷を表示する。
+
+## mySql に関して-> about mySql を参照。
+1. リモートサーバーの ./mysqlTools を /var/mysqlTools にマウントする。
+1. mysqlTools に、docker exe で mysql で動かすスクリプトの作成する。
+1. ユーザリストの一覧、ユーザー追加の sql file を作成する。
+1. ユーザのリストを取って、無ければ、create するスクリプトを作成する。
+1. mysqlWatcher.sh で、上のscriptを実行させる。
+
+## 検索時間の上限を設ける件
+1. singleSearch.blade.php に upper_time を加える。
+   1. route=0 の時は時間制御にする。
+1. ReTReKController.php で受け取り、exe.py に渡す。exe.py の終了条件を変える。
+
+
+## 変更ファイル
+1. docker-composer.yml
+1. mysqlWatcher.sh mysqlTools
