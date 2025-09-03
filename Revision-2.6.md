@@ -8,17 +8,24 @@
 
 ## mySql に関して-> about mySql を参照。
 1. リモートサーバーの ./mysqlTools を /var/mysqlTools にマウントする。
-1. mysqlTools に、docker exe で mysql で動かすスクリプトの作成する。
-1. ユーザリストの一覧、ユーザー追加の sql file を作成する。
-1. ユーザのリストを取って、無ければ、create するスクリプトを作成する。
-1. mysqlWatcher.sh で、上のscriptを実行させる。
+   1. docker exe で mysql を動かすスクリプトを作成する。
+   1. ユーザリストの一覧、ユーザー追加の sql file を作成する。
+   1. ユーザのリストを取って、無ければ、create するスクリプトを作成する。
+1. cron で回している、mysqlWatcher.sh にscriptを加える。
 
 ## 検索時間の上限を設ける件
 1. singleSearch.blade.php に upper_time を加える。
    1. route=0 の時は時間制御にする。
-1. ReTReKController.php で受け取り、exe.py に渡す。exe.py の終了条件を変える。
+1. ReTReKController.php で受け取り、exe.py に渡す。exe.py の終了条件に時間制限を加える。
+1. proc.blade.php の表示を変える。
+1. 時間制限で打ち切った場合、そこまで回った route 数を反映させる。
+   1. addDb.py -n total_root で exe.py から引き渡す。
 
+## CPUの負荷のチェック
+1. vmstat で、free memory と cpu $id を返す。
 
 ## 変更ファイル
 1. docker-composer.yml
 1. mysqlWatcher.sh mysqlTools
+1. ReTReKController.php exe.py
+1. singleSearch.blade.php proc.blade.php
