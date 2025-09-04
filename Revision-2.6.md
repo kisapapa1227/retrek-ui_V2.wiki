@@ -20,6 +20,7 @@
 1. proc.blade.php の表示を変える。
 1. 時間制限で打ち切った場合、そこまで回った route 数を反映させる。
    1. addDb.py -n total_root で exe.py から引き渡す。
+1. dbTools.py makeObject(page,connect,image_size) が落ちる。バグ修正 <-- dbTools.py を参照。
 
 ## CPUの負荷のチェック
 1. vmstat で、free memory と cpu $id を返す。
