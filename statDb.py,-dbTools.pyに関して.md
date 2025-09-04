@@ -29,7 +29,8 @@ version 1.6
 ```
 newInfo[route#id]=[9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
 index=
-{'COc1ccc(C(=O)c2ccc(OC)cc2O)c(O)c1': 0, 'COc1ccc(C(=O)c2ccc(C(=O)Cl)cc2O)c(O)c1': 1, 'COc1ccc(C(=O)c2ccc(C(=O)O)cc2O)c(O)c1': 2, 'COc1ccc(C(=O)c2ccc(C#N)cc2O)c(O)c1': 3, 'COc1ccc(C(O)c2ccc(C#N)cc2O)c(O)c1': 4, 'N#Cc1ccc(Br)c(O)c1': 5, 'N#Cc1cccc(O)c1': 6, 'COc1cccc(C#N)c1': 7, 'COc1cccc(C(N)=O)c1': 8, 'N': 9}'''
+{'COc1ccc(C(=O)c2ccc(OC)cc2O)c(O)c1': 0, 'COc1ccc(C(=O)c2ccc(C(=O)Cl)cc2O)c(O)c1': 1, 'COc1ccc(C(=O)c2ccc(C(=O)O)cc2O)c(O)c1': 2, 'COc1ccc(C(=O)c2ccc(C#N)cc2O)c(O)c1': 3, 'COc1ccc(C(O)c2ccc(C#N)cc2O)c(O)c1': 4, 'N#Cc1ccc(Br)c(O)c1': 5, 'N#Cc1cccc(O)c1': 6, 'COc1cccc(C#N)c1': 7, 'COc1cccc(C(N)=O)c1': 8, 'N': 9}
+```
    1. あるルートでの生成物[9, 8, 7, 6, 5, 4, 3, 2, 1, 0]とは、'N','COc1cccc(C(N)=O)c1'と推移する。
 1. newList,idx=getNewList(newInfo)
 ```
@@ -62,3 +63,33 @@ python3 make_reports/statDb.py -ids 1 2 3 -database sListyukiyuki.db
       1. p3: 骨格内の環状構造外の原子数：結合構造の変化
       1. p4: 環状構造の数
 
+## dbTools.py makeObject()が落ちる！ 20250904
+connect
+
+```
+[
+['Nc1ccc(CO)c(O)c1', [3], [], 1, -40, 0, 0, [1]], 
+['Nc1ccc(CBr)c(O)c1', [2], [0], 3, -37, 0, 0, []], 
+['OC(Cl)Cl', [3], [], 15, -37, -1, 1, [0]], 
+['Nc1ccc(COC(Cl)Cl)c(O)c1', [4], [1], 5, -35, 0, 0, [2]], 
+['CC(C)(C)OC(=O)Cl', [3], [], 5, -35, -2, 0, [1]], 
+['CC(C)(C)OC(=O)Nc1ccc(COC(Cl)Cl)c(O)c1', [4], [3, 4, 15], 6, -32, 0, 0, [2]], 
+['COc1cc(O)ccc1C(=O)c1ccc(NC(=O)OC(C)(C)C)cc1O', [3], [5], 7, -29, 0, 0, [0]], 
+['COc1cc(O)ccc1C(=O)c1ccc(N)cc1O', [3], [6], 8, -26, 0, 0, [0]], 
+['COc1cc(O)ccc1C(=O)c1ccc(Br)cc1O', [4], [7], 9, -23, 0, 0, [0, 1]], 
+['COc1cc(O)ccc1C(=O)c1ccc(C#N)cc1O', [3], [8], 10, -19, 0, 0, [1]], 
+['N#Cc1ccc(C(=O)c2ccc(O)cc2O)c(O)c1', [3], [9], 11, -16, 0, 0, [1]], 
+['COc1ccc(C(=O)c2ccc(C#N)cc2O)c(O)c1', [3], [10], 12, -13, 0, 0, [1]], 
+['COc1ccc(C(=O)c2ccc(C(=O)O)cc2O)c(O)c1', [4], [11], 13, -10, 0, 0, [0, 2]], 
+['COc1ccc(C(=O)c2ccc(C(=O)Cl)cc2O)c(O)c1', [3], [12], 14, -6, 0, 0, [1]], 
+['COc1ccc(C(=O)c2ccc(OC)cc2O)c(O)c1', [3], [13], -1, -3, 0, 0, [0]], 
+['', [-1], [2], 5, -34, -1, 0, []]
+]
+```
+n=connect[n][2][0] <- n=4 で落ちる。
+```
+['CC(C)(C)OC(=O)Cl', [3], [], 5, -35, -2, 0, [1]], 
+[]がまずいが、そもそもが、、connect の [] とは
+[smiles,含まれる物資数,前の反応番号、次の反応番号、使わない、starting material の時の開始物質,触媒の番号]
+```
+i.e.) 開始物質なのに、前の反応がないのが問題。何故？今更こんなことが？
