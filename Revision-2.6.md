@@ -13,6 +13,15 @@
    1. ユーザのリストを取って、無ければ、create するスクリプトを作成する。
 1. cron で回している、mysqlWatcher.sh にscriptを加える。
 
+## メモリーを見張ると意外と落ちない！
+
+## routeEvaluation のチェック（データ数が多いと挙動があやしい）
+
+## データベースの復元時の対応
+1. 初期化を行い、関係のないpdf を消す。
+1. pdf の作成を行う。
+1. pri/com の再確認
+
 ## 検索時間の上限を設ける件
 1. singleSearch.blade.php に upper_time を加える。
    1. route=0 の時は時間制御にする。
