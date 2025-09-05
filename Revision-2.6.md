@@ -1,6 +1,6 @@
-## マイナー変化
+## マイナーチェンジ
 1. mySql に web 経由での、 root/sail のアクセス権限がなくなる場合の対応
-1. 探索時間の上限を設けて、そこまでで正常終了（表示、保存）の機能を追加する。
+1. 探索時間の上限を設けて、そこまで結果を（表示、保存）する機能を追加する。
 1. exe.py がメモリーで落ちた場合
    1. 1000 以上ある場合にするか、
    1. 二度目が一度目と同じところで落ちたら、それだとする。
@@ -32,10 +32,25 @@
 1. dbTools.py makeObject(page,connect,image_size) が落ちる。バグ修正 <-- dbTools.py を参照。
 
 ## CPUの負荷のチェック
-1. vmstat で、free memory と cpu $id を返す。
+1. vmstat で、free memory と cpu $id, used_swap, swap_in, swap_out を返す。
+
+## CPU exe.py から呼び出すと落ちる件
+1. exe.py が限界までメモリーを使い、内部では解放しないので、最後にsubprocess で、addDb.py/readDb.py を投げると落ちる！。
+   1. exe.py の最後に終了条件 --> exe.py_fin を書き出す。
+1. 起動に関して
+   1. 検索1 では、proc -> askProc/ReTReKController.php に仕込もう。
+   1. exepy は、"searched:$substance" を書き出す。
+   1. ReTReKContoller.php で addDb.py を動かす情報は問題なし。readDb.py に関しては、substance が必要<--exe.py がsearched:sub を最終行に加える。
+   1. addDb.p
+
+## memray での解析
+1. memray run exe.py blah-blah
+1. /usr/bin/python3.10 -m memray flamegraph /var/www/html/ReTReKpy/memray-exe.py.4272.bin
+1. 本当に、あの勢いでメモリーを消費するのか？それとも、gabage collection すれば、妥当になるのか？
 
 ## 変更ファイル
 1. docker-composer.yml
 1. mysqlWatcher.sh mysqlTools
 1. ReTReKController.php exe.py
 1. singleSearch.blade.php proc.blade.php
+1. addDb.py readDb.py
