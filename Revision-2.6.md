@@ -31,7 +31,7 @@
          1. db名:Tid <-- readDb.py が自分で解決か？例えば、-lock 
          1. readDb.py が動いていなかったら、とりあえず、消去するのか？<-- ReTReKController.php
 
-## 検索時間の上限を設ける件　(済）
+## 検索時間の上限を設ける件　(済)
 1. singleSearch.blade.php に upper_time を加える。
    1. route=0 の時は時間制御にする。
 1. ReTReKController.php (exepy) で受け取り exe.py に渡す。exe.py の終了条件に時間制限を加える。
