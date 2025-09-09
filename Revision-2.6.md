@@ -13,45 +13,50 @@
    1. ユーザのリストを取って、無ければ、create するスクリプトを作成する。
 1. cron で回している、mysqlWatcher.sh にscript (mysqlChk.py) を加える。
 
-## メモリーを見張ると意外と落ちない！
 
 ## routeEvaluation のチェック（データ数が多いと挙動があやしい）
 
-## データベースの管理
+## データベースの管理 
 1. 選択したレコードの削除
    1. mkScriptForDrop (ReTReKController) -> readDb.py (-drop)
 1. 初期化を行い、関係のない pdf を消す。
    1. 上と同じだが、id='all' の場合は、id=#1,#2,#3 <- getPids() と言う関数を準備する。
 1. database の load をした時に pdf の作成を行う。
-   1. getPids()を使って、readDb.py の内部での処理も可能だが、非同期感が満載で怖い！
-      1. loadDb は、
-      1. i.e.) dbManage.blade.php -> loadDb
-      1. (ReTReKController)を裏で readDb.py を回す。制御は戻す。
-      1. dbManage.blade.php で setTimeout で回す。
-      1. 
-      1. 
-      1. 
+   1. ~~getPids()を使って、readDb.py の内部での処理も可能だが、同期感が満載でハングアップ感が怖い！~~
+   1. 多スレッド・メモリーのリソースを考えれば、多重実行防止のフラグを立て、並列処理が正解かもしれない。
+      1. ReTReKController.php で readDb.py -getTids でレコード番号を入手する。
+      1. $this->runIt() で非同期処理。ただし、多重実行防止は、1)lockfile、2)database どちらにするとよいか？
+      1. ReTRekController.php で管理しよう。
+      1. lockfile　<-- images/report/readDb.lock
+         1. db名:Tid <-- readDb.py が自分で解決か？例えば、-lock 
+         1. readDb.py が動いていなかったら、とりあえず、消去するのか？<-- ReTReKController.php
 
-## 検索時間の上限を設ける件
+## 検索時間の上限を設ける件　(済）
 1. singleSearch.blade.php に upper_time を加える。
    1. route=0 の時は時間制御にする。
-1. ReTReKController.php で受け取り、exe.py に渡す。exe.py の終了条件に時間制限を加える。
+1. ReTReKController.php (exepy) で受け取り exe.py に渡す。exe.py の終了条件に時間制限を加える。
 1. proc.blade.php の表示を変える。
-1. 時間制限で打ち切った場合、そこまで回った route 数を反映させる。
-   1. addDb.py -n total_root で exe.py から引き渡す。
+1. 時間制限で打ち切った場合でも、(askProc) で Route がカウントできる。以下の処理はsubstance.txt に 
+   1. 'searched' で addDb.py -n total_root で 'addDB_done' を加える。
+   1. 'addDB_done' で、readDb.py、基本的な手順は一緒。$this->runtIt() で非同期投入する。
 1. dbTools.py makeObject(page,connect,image_size) が落ちる。バグ修正 <-- dbTools.py を参照。
 
-## CPUの負荷のチェック
+## CPUの負荷のチェック:メモリーを見張ると意外と落ちない！（済）
 1. vmstat で、free memory と cpu $id, used_swap, swap_in, swap_out を返す。
+1. ルート数 1000 スワップ、3000まで in/out を出しながら動く。
+1. exe.py の終了後にも、swap in/out が残るのが、微妙？ ubuntu がインチキくさい...
 
-## CPU exe.py から呼び出すと落ちる件
+## CPU exe.py から呼び出すと落ちる件　（済）
 1. exe.py が限界までメモリーを使い、内部では解放しないので、最後にsubprocess で、addDb.py/readDb.py を投げると落ちる！。
-   1. exe.py の最後に終了条件 --> exe.py_fin を書き出す。
+   1. exe.py の最後に substance.txt に終了条件 --> exe.py_fin を書き出す。
 1. 起動に関して
    1. 検索1 では、proc -> askProc/ReTReKController.php に仕込もう。
    1. exepy は、"searched:$substance" を書き出す。
    1. ReTReKContoller.php で addDb.py を動かす情報は問題なし。readDb.py に関しては、substance が必要<--exe.py がsearched:sub を最終行に加える。
-   1. addDb.p
+
+
+## 同様に 検索2 での対応 (未)
+1.
 
 ## memray での解析
 1. memray run exe.py blah-blah
