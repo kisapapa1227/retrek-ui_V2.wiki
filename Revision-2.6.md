@@ -55,7 +55,7 @@
   1. 'searched'をトリガーに、addDb/readDb を非同期実行
 
 ## 同様に 検索2 での対応 (未)
-1.
+1. job
 
 ## memray での解析
 1. memray run exe.py blah-blah
