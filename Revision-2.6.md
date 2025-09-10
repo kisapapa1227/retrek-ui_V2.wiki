@@ -54,8 +54,10 @@
 1. exe.py が限界までメモリーを使い、内部では解放しないので、最後にsubprocess で、addDb.py/readDb.py を投げると落ちる！
   1. 'searched'をトリガーに、addDb/readDb を非同期実行
 
-## 同様に 検索2 での対応 (未)
-1. job
+## 同様に 検索2 での対応 (済)
+1. jobMaster.py に addDb.py の記述あり。exe.py と重複していたが、データベースへの登録は行える。
+1. readDb.py の処理を加える。同期処理で問題なし。
+1. 表記に関して、multiProc.blade.php/jobMaster.py を調整する。
 
 ## memray での解析
 1. memray run exe.py blah-blah
@@ -66,5 +68,5 @@
 1. docker-composer.yml
 1. mysqlWatcher.sh mysqlTools
 1. ReTReKController.php exe.py
-1. singleSearch.blade.php proc.blade.php
-1. addDb.py readDb.py
+1. singleSearch.blade.php proc.blade.php dbManage.blade.php routeEvaluation.blade.php multiProc.blade.php
+1. addDb.py readDb.py dbTools.py jobMaster.py statDb.py
