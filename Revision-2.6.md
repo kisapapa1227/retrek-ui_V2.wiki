@@ -15,8 +15,10 @@
 
 
 ## routeEvaluation のチェック（データ数が多いと挙動があやしい）
+1. 解決。
+1. 特定物質を含まないに関して、GUI で出来るといいなぁ。
 
-## データベースの管理 
+## データベースの管理 (済)
 1. 選択したレコードの削除
    1. mkScriptForDrop (ReTReKController) -> readDb.py (-drop)
 1. 初期化を行い、関係のない pdf を消す。
@@ -36,9 +38,11 @@
    1. route=0 の時は時間制御にする。
 1. ReTReKController.php (exepy) で受け取り exe.py に渡す。exe.py の終了条件に時間制限を加える。
 1. proc.blade.php の表示を変える。
-1. 時間制限で打ち切った場合でも、(askProc) で Route がカウントできる。以下の処理はsubstance.txt に 
-   1. 'searched' で addDb.py -n total_root で 'addDB_done' を加える。
+1. 時間制限で打ち切った場合でも、(askProc) で Route がカウントできる。以下の処理はsubstance.txt に
+   1. exe.py は 'searched:$sub' を加える。
+   1. 'seached:" で　addDb.py -n total_root で 'addDB_done' を加える。
    1. 'addDB_done' で、readDb.py、基本的な手順は一緒。$this->runtIt() で非同期投入する。
+   1. runIt() では、ps | grep sail | grep addDb/readDb | grep $uid で起動を確認後、5秒待ってから戻る。待たないと、落ちる、原因不明。
 1. dbTools.py makeObject(page,connect,image_size) が落ちる。バグ修正 <-- dbTools.py を参照。
 
 ## CPUの負荷のチェック:メモリーを見張ると意外と落ちない！（済）
@@ -46,14 +50,9 @@
 1. ルート数 1000 スワップ、3000まで in/out を出しながら動く。
 1. exe.py の終了後にも、swap in/out が残るのが、微妙？ ubuntu がインチキくさい...
 
-## CPU exe.py から呼び出すと落ちる件　（済）
-1. exe.py が限界までメモリーを使い、内部では解放しないので、最後にsubprocess で、addDb.py/readDb.py を投げると落ちる！。
-   1. exe.py の最後に substance.txt に終了条件 --> exe.py_fin を書き出す。
-1. 起動に関して
-   1. 検索1 では、proc -> askProc/ReTReKController.php に仕込もう。
-   1. exepy は、"searched:$substance" を書き出す。
-   1. ReTReKContoller.php で addDb.py を動かす情報は問題なし。readDb.py に関しては、substance が必要<--exe.py がsearched:sub を最終行に加える。
-
+## CPU exe.py から呼び出すと落ちる件:検索時間の上限を設ける件と重複　（済）
+1. exe.py が限界までメモリーを使い、内部では解放しないので、最後にsubprocess で、addDb.py/readDb.py を投げると落ちる！
+  1. 'searched'をトリガーに、addDb/readDb を非同期実行
 
 ## 同様に 検索2 での対応 (未)
 1.
