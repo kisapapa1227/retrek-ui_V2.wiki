@@ -114,8 +114,9 @@ $service cron status
             1. found != route の場合、abort をカウントアップして、再実行。
             1. slave の done="Complete"で終了。
    1. ジョブ終了
-         1. addDb.py を呼んで、sList.db/sList$uid/db に追加する。
-         1. readDb.py を呼んで、pdf を作る。
+         1. ~~addDb.py を呼んで、sList.db/sList$uid/db に追加する。~~
+         1. ~~readDb.py を呼んで、pdf を作る。~~
+         1. vevision 2.2 では、exe.py から、subprocess で呼び出しているので対応箇所はない。
 1. -restart -uid uid : jobMaster.py が落ちていた場合に再開する。
    1. 実行中は ~/jobMaster.lock を作成、user_id を書き込む。終了したら消す。
    1. crone で見張って、jobMaster.lock が存在した場合、user_id を読み出して、restart する。
