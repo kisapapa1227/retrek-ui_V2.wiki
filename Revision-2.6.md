@@ -14,9 +14,17 @@
 1. cron で回している、mysqlWatcher.sh にscript (mysqlChk.py) を加える。
 
 
-## routeEvaluation のチェック（データ数が多いと挙動があやしい）
+## routeEvaluation のチェック
 1. 解決。
 1. 特定物質を含まないに関して、GUI で出来るといいなぁ。
+
+## GUI に関して
+1. 画像を click すると、"この物質を取り除きますか?"と表示する。<-- 含ませますか？は"難しい"かな
+1. click で、イベント発生、座標入手は簡単
+1. 座標と物質名の関連付けをするために、putReactions()で参照データを作成する。
+   1. 中心+boxにする。処理としては、ROIs=[x,y,wx,wy,smiles]で座標を判別する。
+1. smiles と secondSelect の関連づけをしたいが、グローバル変数で smiles[] と一致させれば解決、、
+1. undo を追加
 
 ## データベースの管理 (済)
 1. 選択したレコードの削除
@@ -25,13 +33,13 @@
    1. 上と同じだが、id='all' の場合は、id=#1,#2,#3 <- getPids() と言う関数を準備する。
 1. database の load をした時に pdf の作成を行う。
    1. ~~getPids()を使って、readDb.py の内部での処理も可能だが、同期感が満載でハングアップ感が怖い！~~
-   1. 多スレッド・メモリーのリソースを考えれば、多重実行防止のフラグを立て、並列処理が正解かもしれない。
+   1. 多スレッド・メモリーのリソースを考えれば、多重実行防止のフラグを立て、並列処理を行う。
       1. ReTReKController.php で readDb.py -getTids でレコード番号を入手する。
       1. $this->runIt() で非同期処理。ただし、多重実行防止は、1)lockfile、2)database どちらにするとよいか？
       1. ReTRekController.php で管理しよう。
       1. lockfile　<-- images/report/readDb.lock
          1. db名:Tid <-- readDb.py が自分で解決か？例えば、-lock 
-         1. readDb.py が動いていなかったら、とりあえず、消去するのか？<-- ReTReKController.php
+         1. chkUnlock.py : readDb/addDb.py が動いていなかったら、readDb/addDb.lock は消去する。
 
 ## 検索時間の上限を設ける件　(済)
 1. singleSearch.blade.php に upper_time を加える。
