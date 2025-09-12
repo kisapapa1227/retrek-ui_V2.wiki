@@ -26,6 +26,9 @@
 1. smiles と secondSelect の関連づけをしたいが、グローバル変数で smiles[] と一致させれば解決、、
 1. undo を追加
 
+## 開始物質で選別する (済)
+1. 面倒なので、開始物質とか触媒でなく、全物質を選択できるようにする。
+
 ## データベースの管理 (済)
 1. 選択したレコードの削除
    1. mkScriptForDrop (ReTReKController) -> readDb.py (-drop)
