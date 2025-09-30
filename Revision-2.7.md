@@ -9,7 +9,8 @@
 1. css js の手順
    1. formは不可視、メニューボタンは、hover で可視、不可視でポップアップメニュー風にできる。
 
-1. 経路を整理して表示する。routeRearrange.blade.php ここから
+1. 経路を整理して表示する。routeRearrange.blade.php
+   1.  
 
 # 探索経路（生成物のつながり）で整理
 
@@ -23,13 +24,13 @@
    1. 入力データは stat を流用
    1. プルダウンメニューは、"record1":"#route path1#1,2,3,,##route path2,,,",
    1. 変更なし、"draw1"... 
-1. 変更は容易 (pptx)も付けよう。
+   1. RetRekController.php へ、size を渡す。
+1. 変更は容易 (pptx)も付けよう(済)。
 
 1. statDb.py （済）
    1. -type 2 で、プルダウンメニューのデータ作成
-   1. 作るのは stat
+   1. 作るのは statDb.py
    1. key1##depthN#route,,, <- stat[i][key]
-   1. key2
 
 1. 変更、及び、追加
    1. menu.balde.php, routeRearrange.blade.php
