@@ -40,12 +40,12 @@
    1. そもそも、何が意味があるかを定義しないと、意味のある解析はできない
    1. インターフェース
        1. 横軸の選択に関しては、そのままクリックで行ける。
-       1. 
-       1.
+       1. 縦軸は、探索数、探索率、平均ステップ数、物質種類数とか
+       1. 表が必要
        1.
 
 1. 変更、及び、追加
-   1. menu.balde.php, routeRearrange.blade.php
+   1. menu.blade.php, routeRearrange.blade.php
    1. web.php
    1. ReTReKController.php
    1. statDb.py
