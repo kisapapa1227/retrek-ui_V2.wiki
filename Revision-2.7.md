@@ -54,3 +54,9 @@
    1. web.php
    1. ReTReKController.php
    1. statDb.py
+
+## bug fix
+1. dbManage.blade.php、レコード削除が、レコード保存の後に行うと、挙動不審な件
+  1. 受け渡しオペラントが不一致 del vs dropDb <-- db_drop に変更
+  1. 消した後の再描画：テーブルの読み込みが行われないので、色々オークワード
+
