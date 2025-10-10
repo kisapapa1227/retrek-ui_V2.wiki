@@ -17,7 +17,6 @@
 1. 例えば、483 variations from 27 routes over 700 queries
    1. 全 27 route の一番目を羅列する。
    1. #n 番目の全経路を表示する。
-   1. 初めの物質で整理する
 
 1. 作成手順など
    1. routeEvaluation.blade.php をパクリ
@@ -63,5 +62,10 @@
   1. データベース/レコードが大きい(1000)だと問題がおきて、100だと起きない。
       1. statDb.py -db_list のデータ受け渡しが、stdout 経由でバッファーオーバーフローしてる。
       1. ファイル経由に変更：-> stat$uid.stdout : ReTReKController.php で読んだら、削除する。
-
-
+1. statDb.py 描画データが作られていないと落ちる！(済）
+  1. svgFile.info の有無を判断して、readDB.py を呼び出し、作成する。
+  1. chkProc in dbTools.py <-- ディレクトリーの有無で判断していたのが、処理を中途で止めた場合に、ディレクトリーはあるが、svgFile.info が作られていないことがるのが、不具合の原因
+1. routeStatics.blade.php で、特定のレコード（特に、探索数が多い場合)で、グラフの作成が行えない。
+  1. データの一部が欠けている？table[fname[8]][id-1]が undefined (なぜ？）<- table （record番号）と fnameの番号が一致していないから。
+  1. ? レコード番号は必要？、ここで完結させれば、このテーブルに表示している番号で良いのでは?帰りよりは、連想記憶を作って置こう。(済)
+  1. balade 側は対応。ただし、stat[record#n]が含まれないこと（可能性）がある。これは statDb.py/ReTReKController.php 側の問題。stat になければ、そのレコードはテーブルに加えないように、エラートラップを作成する。
