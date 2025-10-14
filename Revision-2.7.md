@@ -43,6 +43,11 @@
        1. 表が必要：canvas (chart.js)で作画
        1. execl (openpyxl)で保存する。
 
+# bug fix
+1. tableのレコードで stat には含まれるが、recorde が落ちている物があり。（済）
+   1. 探索経路無しで、ReTReKController.php/statDb.py が no-route を戻している。（どうする？）
+       1. 取り除く/NA でも表示しとくか？ NA にすると、処理は ReTReKController.php が担当しよう。
+
 1. 表の作り方
    1. <table id="retTable"></table>はあらかじめ
    1. クリックされる、Trueなら増やす、Falseなら減らす。
