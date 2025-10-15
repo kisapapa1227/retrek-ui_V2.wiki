@@ -64,7 +64,7 @@
    1. web.php
    1. ReTReKController.php
    1. statDb.py
-   1. Dockerfile:openpyxl==3.1.5
+   1. Dockerfile:openpyxl==3.1.2 (最新 3.1.5 だと、ラベルと軸がデフォルトでは出て来ない）
 
 ## bug fix
 1. dbManage.blade.php、レコード削除が、レコード保存の後に行うと、挙動不審な件
