@@ -55,7 +55,7 @@
        1. 取り除く/NA でも表示しとくか？ NA にすると、処理は ReTReKController.php が担当しよう。
 
 1. 表の作り方
-   1. <table id="retTable"></table>はあらかじめ
+   1. ``` <table id="retTable"></table> ```はあらかじめ
    1. クリックされる、Trueなら増やす、Falseなら減らす。
    1. 登録：そんなの関係ない。毎回消して、毎回書く。
 
@@ -64,6 +64,7 @@
    1. web.php
    1. ReTReKController.php
    1. statDb.py
+   1. Dockerfile:openpyxl==3.1.5
 
 ## bug fix
 1. dbManage.blade.php、レコード削除が、レコード保存の後に行うと、挙動不審な件
@@ -79,4 +80,4 @@
 1. routeStatics.blade.php で、特定のレコード（特に、探索数が多い場合)で、グラフの作成が行えない。
   1. データの一部が欠けている？table[fname[8]][id-1]が undefined (なぜ？）<- table （record番号）と fnameの番号が一致していないから。
   1. ? レコード番号は必要？、ここで完結させれば、このテーブルに表示している番号で良いのでは?帰りよりは、連想記憶を作って置こう。(済)
-  1. balade 側は対応。ただし、stat[record#n]が含まれないこと（可能性）がある。これは statDb.py/ReTReKController.php 側の問題。stat になければ、そのレコードはテーブルに加えないように、エラートラップを作成する。
+  1. blade 側は対応。ただし、stat[record#n]が含まれないこと（可能性）がある。これは statDb.py/ReTReKController.php 側の問題。stat になければ、そのレコードはテーブルに加えないように、エラートラップを作成する。
