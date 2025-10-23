@@ -16,6 +16,9 @@
         1. 他の $uid が存在しなければ、crontab から、jobWacher.py を取り除く。
     1. 止めるに、jobMaster -stop -uid $uid を検討しよう。--> closeJob($uid)を回すだけで行ける。+ 実行中のjobを止める。
 
+## 原因不明だが
+1. exe.py に引きずられて、jobMaster.py が落ちる。試行回数の制限で、abort にできずに、jobMaster.py -restart になって無限ループ！
+    1. 投入時に(-start/-restart)、足す！
 1. jobMaster.py -ask -uid $uid
     1. 実行中のジョブの情報を渡す
 1. jobWatcher.py の役割
