@@ -19,7 +19,28 @@
 ## 原因不明だが
 1. exe.py に引きずられて、jobMaster.py が落ちる。試行回数の制限で、abort にできずに、jobMaster.py -restart になって無限ループ！
     1. 投入時に(-start/-restart)、足す！
+    1. subprocess.run を try すればよいのでは？しないと落ちる、よそりゃ。
 1. jobMaster.py -ask -uid $uid
     1. 実行中のジョブの情報を渡す
 1. jobWatcher.py の役割
     1. jobMaster.lock を確認して、$uid があれば、jobMaster が動いていなければ、再起動 (-restart)する。
+1. abort (再起動の管理に関して)
+    1. try : except で、受け止めれば、その後の処理に回せるのでは？ 
+    1. abort された情報を、どこに書き止めるを検討する。
+    1. table slave に abort 回数を記録する。execpt 入れれば必要ないように思えるが、jobMaster.py が落ちた時の対処
+    1. いずれにせよ、実行回数が基底回数（3回？）を超えたら、$substance.txt が存在すれば、その後に searched を加える。
+1. 関数 analyze の仕事
+    1. 戻り値が、smiles,name,done,e
+    1. スクリプトファイルを解析して、埋め込み情報を取得する。SMILES やパラメータが不正な場合は abort: 理由 を拾ってくる。通常はdone='ready'
+
+1. 終わり方に関して
+    1. 現状の終わり方
+        1. updateSlave で、r と route が同じ場合に
+    1. たまたまの理由で落ちることはあるのだろうか、毎回、落ちるのだろうか？
+    1. 通常通りのループを抜けた後(投入したが、無くなっている)
+        1. Searched: が書かれているかでわかるよ。--> 1回目なら再投入、2回目ならSearched: を加える。
+
+1. updataSlave の役割とは？
+    1. 終了時間を概算して、データベースの書き込む
+    1. ~~探索数が指定値なら、データベースに done="Completed" として、 データベースに書き込む。~~
+    1. データベース関連は、jobStart に持っていく。
