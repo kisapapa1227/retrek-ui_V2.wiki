@@ -1,0 +1,46 @@
+## 諸々のバグ、想定外の対応
+
+##  探索経路無しのテーブルの解析での扱い（済）
+1. ReTReKController.php/statDb.py が no-route を戻して、*.blade.php 側の処理ができない。（どうする？）
+    1. tableのレコードで stat には含まれるが、record がない。（済）
+    1. 取り除く/NA でも表示しとくか？ NA にすると、処理は ReTReKController.php が担当しよう。
+
+## dbManage.blade.php、レコード削除が、レコード保存の後に行うと、挙動不審な件
+1. 受け渡しオペラントが不一致 del vs dropDb <-- db_drop に変更
+1. 消した後の再描画：テーブルの読み込みが行われないので、色々オークワード
+1. ~~db_load の場合は再描画行えているので、これに準じた処理に変える。~~
+1. データベース/レコードが大きい(1000)だと問題がおきて、100だと起きない。
+   1. statDb.py -db_list のデータ受け渡しが、stdout 経由でバッファーオーバーフローしてる。
+   1. データ受け渡しをファイル経由に変更：-> stat$uid.stdout
+1. statDb.py 描画データが作られていないと落ちる！(済）
+   1. svgFile.info の有無を判断して、readDB.py を呼び出し、作成する。
+   1. chkProc in dbTools.py <-- ディレクトリーの有無で判断していたのが、処理を中途で止めた場合に、ディレクトリーはあるが、svgFile.info が作られない <-- 不具合の原因
+1. ~~routeStatics.blade.php で、特定のレコード（特に、探索数が多い場合)で、グラフの作成が行えない。~~ 探索経路数=0 の処理を追加する。（済）
+  1. データの一部が欠けている？table[fname[8]][id-1]が undefined (なぜ？）<- table （record番号）と fnameの番号が一致してない。（済）
+  1. ? レコード番号は必要？、ここで完結させれば、このテーブルに表示している番号で良いのでは?連想記憶を作って置こう。(済)
+  1. ~~blade 側は対応。ただし、stat[record#n]が含まれないこと（可能性）がある。これは statDb.py/ReTReKController.php 側の問題。stat になければ、そのレコードはテーブルに加えないように、エラートラップを作成する。~~ 探索経路数=0 の処理を追加する。
+
+## multiSearch が、前回のバージョンアップでの変更の影響で芳しくない。(済)
+1. 道具を作成: 管理用のデータベースの内容の確認をする。
+   1. jobMaster.py が進捗状態 Ready/Searching/Completed/Abort と書くはずが、exe.py に引きずられて落ちると、Searching の状態で繰り返されるのが問題。
+1. exe.py が abort の処理
+   1. 再投入する。
+   1. jobMaster.py 投入時に、データベースより以下の操作を行う。
+      1. テーブルの abort=abort+1となるように変更。
+      1. exe.py が落ちた思われる条件（検索数が最後まで行っていない）では、jobMaster.py が $substance.txt の末尾に searched: $substance を追加する。
+   1. -restart オプションの場合も有効
+
+
+
+## exe.py の不具合に関して
+'''
+Route:943
+>,[Li]c1ccc(C(=O)C(=O)Cl)cc1,
+[Li]c1ccc(C(=O)C(=O)Cl)cc1,>,[Li]c1ccc(C(=O)OC)cc1,
+'''
+開始物質が出て来ない？コード上は NULL を返しえるのか？ない物はしょうがないので、なし
+1. statDb.py : '>' を開始物質して認識してる。メンドだなぁ
+1. 開始物質がない場合は、プルトニウム[Pu]を足しておく。(in statDb.py)
+1. readDb.py を対処
+
+## bug じゃないけど、pdf のタイトル $substance を付ける。
