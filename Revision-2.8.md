@@ -2,7 +2,7 @@
 
 ##  探索経路無しのテーブルの解析での扱い（済）
 1. ReTReKController.php/statDb.py が no-route を戻して、*.blade.php 側の処理ができない。（どうする？）
-    1. tableのレコードで stat には含まれるが、record がない。（済）
+    1. tableのレコードで stat には含まれるが、record がないことになる。（済）
     1. 取り除く/NA でも表示しとくか？ NA にすると、処理は ReTReKController.php が担当しよう。
 
 ## dbManage.blade.php、レコード削除が、レコード保存の後に行うと、挙動不審な件
@@ -22,7 +22,7 @@
 
 ## multiSearch が、前回のバージョンアップでの変更の影響で芳しくない。(済)
 1. 道具を作成: 管理用のデータベースの内容の確認をする。
-   1. jobMaster.py が進捗状態 Ready/Searching/Completed/Abort と書くはずが、exe.py に引きずられて落ちると、Searching の状態で繰り返されるのが問題。
+   1. jobMaster.py が進捗状態 Ready/Searching/Completed/Aborted と書くはずが、exe.py に引きずられて落ちると、Searching の状態で繰り返されるのが問題。
 1. exe.py が abort の処理
    1. 再投入する。
    1. jobMaster.py 投入時に、データベースより以下の操作を行う。
