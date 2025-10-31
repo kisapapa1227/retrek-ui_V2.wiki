@@ -30,6 +30,13 @@
       1. exe.py が落ちた思われる条件（検索数が最後まで行っていない）では、jobMaster.py が $substance.txt の末尾に searched: $substance を追加する。
    1. -restart オプションの場合も有効
 
+## multiProc が自動で戻らない件 (済)
+1. countUp (in multiProc.blade.php): data.pid==-2 で戻るはず。
+1. askMaster (in ReTRekController.php)が担当
+   1. jobMaster.py -ask -uid $uid の戻り値より、$pid (=$now)
+   1. askRunningId : データベースより読み出す。更新ができていない? 書き忘れか。
+   1. 対応 closeJob (in jobMaster.py) に、データベース update を追加。
+
 ## readArrange.blace.php の修正
 1. 合成経路の並び替えで、検索数が少ない場合に表示できない問題に対応
 1. [異なる合成経路でリストを作る]を5列まで表示する指定で、
