@@ -55,4 +55,12 @@ Route:943
 1. 開始物質がない場合は、プルトニウム[Pu]を足しておく。(in statDb.py)
 1. readDb.py を対処
 
+## exe.py が落ちた時の jobMaster.py の追加
+1. exe.py が落ちた時に、log file (/var/www/html/public/images/report/) に情報を残す。
+1. 
+
 ## bug じゃないけど、pdf のタイトル $substance を付ける。
+
+## 修正したファイル
+1. dbTools.py, jobMaster.py, readDb.py, statDb.py
+1. RetrekController.php
