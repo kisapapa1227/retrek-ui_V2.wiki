@@ -1,6 +1,6 @@
-## Crosscoupling の抽出
+# Crosscoupling の抽出
 
-# 解析作業の効率化
+## 解析作業の効率化
 1. 解析条件のテーブルをダウンロードする。<-- statDb.py に加える。
     1. コーディングの効率化から行くと、downloadStatics (in RetRekController.php)の流用が楽だが
     1. routeRearrange.blade.php に、それ用 formを作成して、oper=get_excel/get_table で判断して、type=3/4で、downloadStatics を呼び出す。
@@ -19,3 +19,5 @@
    1. 始まり、flag=False、0, 0 (前の物質）
    1. for i range(0,-2)
 1. routeRearrange.blade.php に着けよう。
+   1. データの扱い（保持方法）は？ key2 として辞書で渡す。
+   1. setItems;procItems,putItems
