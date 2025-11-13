@@ -21,3 +21,6 @@
 1. routeRearrange.blade.php に着けよう。
    1. データの扱い（保持方法）は？ key2 として辞書で渡す。
    1. setItems;procItems,putItems
+1. どの反応が対象なのかを示さないと、わかりにくい。
+   1. 他でも使えるので、json の viewer ルーチンを作る。
+   1. 表示場所は、details か別tabか？
