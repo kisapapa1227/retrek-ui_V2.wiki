@@ -29,7 +29,21 @@
 1. R1-F + R2-R3 -> R1-R3 (R2-F) がクロスカップリング
 1. R1-R2-F + R3-R4 -> R1-R4 (R3-R2-F)　となると、ハロゲンが求核反応ではないので除外。
    1. すなわち、 R1-F の R1- が生成物に含まれるのが、判別基準
+1. アルゴリズムに関して
+   1. 反応前の物資に ハロゲンが含まれるか、確認する。(R1-F)　複数ある場合を想定して、リストで戻す。
+   1. ハロゲンを除いた R1 (ハロゲンは単結合なので、複数存在しても全部除く)を作る。
+   1. 生成物に R1 が含まれれば、カップリング反応。R1-F + R2-R3 -> R1-R3 (R2-F)
+   1. R2=Hの場合は撥ねよう。生成物から、R1 を引いて、R3を求めて、もう一つから R2 を引けば求まる。
+   1. ハロゲンの数を確認する。別の場所で結合している物も含まれてる。NH2-R1-F + R2-R3 -> R2-NH-R1-F (R2-H)
+      1. R1-F に含まれるFの数。R1-R3 に含まれるFの数。
  
+```
+isOrganic ['F', 'Cl'] O=C(Cl)N1CCC(CNc2ncccn2)C(F)C1
+dest: Cc1ccc(COC(=O)N2CCC(CNc3ncccn3)C(F)C2)cc1 O=C(Cl)N1CCC(CNc2ncccn2)CC1
+dest: Cc1ccc(COC(=O)N2CCC(CNc3ncccn3)C(F)C2)cc1 O=CN1CCC(CNc2ncccn2)C(F)C1
+-----> O=C(Cl)N1CCC(CNc2ncccn2)C(F)C1 Cc1ccc(COC(=O)N2CCC(CNc3ncccn3)C(F)C2)cc1
+```
+
 ## 別タブで　json viewer を開く
 1. json=$json($json)で受け取り。
    1. title は持たせよう。
