@@ -50,6 +50,6 @@
       1. 
 
 ## 別タブで　json viewer を開く
-1. json=$json($json)で受け取り。
+1. json=@json($json)で受け取り。
    1. title は持たせよう。
    1. 汎用性を考えて、基本は tag を含ませる。
