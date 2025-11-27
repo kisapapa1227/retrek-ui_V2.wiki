@@ -17,7 +17,7 @@
     1. item が　一つの描画単位 type=1 生成物、type=2 触媒
     1. 下流から一筆書きの経路が object (obj.append(item)
     1. 分岐があれば、分岐部から末端までが次の object (objs.append(obj))
-1. smilew/connect から object を作る。
+1. smiles/connect から object を作る。
     1. 全部の connect から a3 が負の要素を探す: これが最終生成物 #n
     1. 
     1. a2=[上流の反応]を調べる。
