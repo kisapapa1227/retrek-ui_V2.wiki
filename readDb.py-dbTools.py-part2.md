@@ -43,3 +43,27 @@ shift=0
 shift=shift+ty-by+100
 ```
 で解決
+
+## 不具合対応(20251127)
+触媒が描かれない（空間もないので、消えてる！）
+1. 描画手順の確認
+   1. allData から、route 毎に必要なデータを切り出す。-> connect, smiles, info
+   1. connect
+```
+connect [['COc1ccc(N)cc1NCc1c[nH]c(=O)cc1C(F)(F)F', [3], [], 1, -36, 0, 1, [0]], ['Nc1ccc(O)c(NCc2c[nH]c(=O)cc2C(F)(F)F)c1', [3], [0], 2, -33, 0, 0, [1]], ['CC(C)(C)OC(=O)Nc1ccc(O)c(NCc2c[nH]c(=O)cc2C(F)(F)F)c1', [4], [1], 3, -30, 0, 0, [1, 2]], ['CC(C)(C)OC(=O)Nc1ccc(O)c(NC(=O)c2c[nH]c(=O)cc2C(F)(F)F)c1', [3], [2], 4, -26, 0, 0, [1]], ['Nc1ccc(O)c(NC(=O)c2c[nH]c(=O)cc2C(F)(F)F)c1', [3], [3], 5, -23, 0, 0, [0]], ['COc1ccc(N)cc1NC(=O)c1c[nH]c(=O)cc1C(F)(F)F', [3], [4], 6, -20, 0, 0, [1]], ['COc1ccc(Br)cc1NC(=O)c1c[nH]c(=O)cc1C(F)(F)F', [4], [5], 7, -17, 0, 0, [0, 1]], ['O=C(Nc1cc(Br)ccc1O)c1c[nH]c(=O)cc1C(F)(F)F', [4], [6], 8, -13, 0, 0, [0, 2]], ['O=C(Nc1cc(Br)ccc1Cl)c1c[nH]c(=O)cc1C(F)(F)F', [3], [7], 9, -9, 0, 0, [1]], ['CN1CCN(c2ccc(Br)cc2NC(=O)c2c[nH]c(=O)cc2C(F)(F)F)CC1', [4], [8], 11, -6, 0, 0, [0, 2]], ['OB(O)c1cccc(N2CCOCC2)c1', [3], [], 12, -5, -1, 1, [0]], ['CN1CCN(c2ccc(-c3cccc(N4CCOCC4)c3)cc2NC(=O)c2c[nH]c(=O)cc2C(F)(F)F)CC1', [3], [9], -1, -2, 0, 0, []], ['', [-1], [10], -1, -2, -1, 0, []]]'''
+
+## データベースから読み込んだ描画情報に関して
+1. connect <br>　# 反応のつながりの記述
+[a0,[a1],[a2],a3,a4,a5,a6,[a7]]
+1. a0: 開始の smiles
+1. a1: 生成物 #id i.e.)smiles[n][#id]
+1. a2: 親の番号：[],len(a2)<1 なら開始の反応
+1. a3: 子の番号：a3<0 なら終了=成果物
+1. a4: 成果物からさかのぼった反応数=相対的なｘ座標 (ver1.0 では利用していたが不要）
+1. a5: 相対的な y座標 (ver1.0 では利用していたが不要）
+1. a6: 開始の場合にどれがstarting material かを決める(分子量・similarity)
+1. a7:
+
+1. connect にはある。obj で抜けてる。
+   1. makeObject の問題 (e12x2)、getCatObject で抜けてる。ある条件で、収束合成が抜けてる！
+   1. データベースに登録済みの、connect 情報がおかしいが、多分、簡単に解決できる。収束合成が最後に着くと、出入りの番号を間違えている。
