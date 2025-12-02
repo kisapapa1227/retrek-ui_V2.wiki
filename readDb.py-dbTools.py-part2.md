@@ -70,8 +70,19 @@ connect [['COc1ccc(N)cc1NCc1c[nH]c(=O)cc1C(F)(F)F', [3], [], 1, -36, 0, 1, [0]],
       1. dbTool.py にパッチで解決（データベース上のデータおかしなまま）
 
 ## 不具合対応(20251128)
-繋がらない、枠に収まらない。
+繫がらない、枠に収まらない。
 1. connect には問題なさそう。
 1. retrekS71C:route5 など
-   1. tmp_goal で回す方が、sub と cal の順番が逆になってる。
-   1. 
+   1. tmp_goal で回す方が、sub と cal の順番が逆になってる(修正)。
+   1. 収束合成の側鎖に繋がる、収束合成の座標がおかしい。
+   1. makeObject を goal と tmp_goal に分けていたのを、同じループで処理をように手順を変更
+   1. shiftForBranch : 副鎖に分岐があると上手くいかない手順らしい。再検討
+```
+def stackGoal(connect,n,line,tag,i=1):
+
+    ret=[connect[n][2][i],line,tag]
+    if len(connect[n][7])>0:
+        ret[2]=ret[2]+1
+
+    return ret
+'''
