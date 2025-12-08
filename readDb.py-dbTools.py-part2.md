@@ -116,3 +116,5 @@ def stackGoal(connect,n,line,tag,i=1):
     return ret
 '''
 tmp_goal の情報は、[開始のconnect番号、繋がるobjectの番号、object内の番号]
+
+## 不具合修正：一か所に二つ以上収束合成になる（想定していない）
