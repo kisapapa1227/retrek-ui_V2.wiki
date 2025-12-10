@@ -48,9 +48,13 @@
 1. データの受け渡しに関して
    1. statDb.py : Coupling の判別を行うが　(-ids 0) で全 id を調べる。
       1. JSON を表示するために、fullCouplingList -> isOrganicHalogen で絞って、chkCoupling で R1-F + R2-R3 -> R1-R3 (where both R1 & R2 are organic material)
-      1. 
 
 ## 別タブで　json viewer を開く
 1. json=@json($json)で受け取り。
    1. title は持たせよう。
    1. 汎用性を考えて、基本は tag を含ませる。
+
+## 変更ファイル
+1. readDb.py/dbTools.py
+1. RetrekController.php/routeRearrange.blade.php/showJson.blade.php/web.php
+
